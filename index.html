@@ -1,0 +1,2327 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* temporary: image/video assets not yet uploaded, hidden until added */ img[src^="assets/"]{display:none!important} video{display:none!important} .video-band{display:none!important}</style></head><body>
+<title>PLAY UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF7F2;
+    --paper-2:#F1EAD9;
+    --ink:#2B2620;
+    --ink-soft:#7A6F5F;
+    --accent:#5C2331;
+    --accent-deep:#401722;
+    --gold:#A6864F;
+    --sage:#6E7A52;
+    --line:#DDD3C4;
+    --panel-bg:#2B2620;
+    --panel-ink:#FAF7F2;
+    --panel-soft:#B8AC97;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1C1712;
+      --paper-2:#241D16;
+      --ink:#F3ECDF;
+      --ink-soft:#B8AC97;
+      --accent:#D98098;
+      --accent-deep:#F0A8BC;
+      --gold:#C9A868;
+      --sage:#A3B285;
+      --line:#3A2F24;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1C1712;
+    --paper-2:#241D16;
+    --ink:#F3ECDF;
+    --ink-soft:#B8AC97;
+    --accent:#D98098;
+    --accent-deep:#F0A8BC;
+    --gold:#C9A868;
+    --sage:#A3B285;
+    --line:#3A2F24;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans KR', -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  h1,h2,h3{
+    font-family:'Gowun Batang', serif;
+    font-weight:700;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  p{ margin:0; line-height:1.8; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{
+    max-width:1080px;
+    margin-inline:auto;
+    padding-inline:max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:11.5px; font-weight:700; letter-spacing:.22em;
+    color:var(--gold);
+  }
+  .eyebrow::before, .eyebrow::after{ content:""; width:16px; height:1px; background:var(--gold); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 30px;
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+    font-weight:700; font-size:13px; letter-spacing:.06em;
+    transition:background .18s ease, color .18s ease;
+  }
+  .btn:hover{ background:var(--accent); color:var(--paper); }
+  .btn.solid{ background:var(--accent); color:var(--paper); }
+  .btn.solid:hover{ background:var(--accent-deep); border-color:var(--accent-deep); }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:center;
+    padding-block:14px; gap:16px; flex-wrap:wrap;
+  }
+  .brand{ display:flex; align-items:center; justify-content:center; gap:10px; flex-basis:100%; }
+  .brand img{ height:90px; width:auto; }
+  .nav-links{
+    display:flex; gap:16px 20px; list-style:none; margin:0; padding:0;
+    font-size:12px; font-weight:700; letter-spacing:.03em;
+    flex-wrap:wrap; flex-basis:100%; justify-content:center; order:3;
+  }
+  .nav-links a{ padding-block:4px; border-bottom:1px solid transparent; }
+  .nav-links a:hover{ border-color:var(--gold); color:var(--accent); }
+  .nav-cta{ font-size:12.5px; font-weight:700; color:var(--accent); letter-spacing:.03em; white-space:nowrap; }
+  .nav-trial{ padding:9px 20px; font-size:12.5px; white-space:nowrap; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    min-height:560px;
+    padding-block:110px 96px; text-align:center; border-bottom:1px solid var(--line);
+  }
+  .hero-video{
+    position:absolute; inset:0; z-index:0;
+    width:100%; height:100%; object-fit:cover;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(20,17,12,.6), rgba(20,17,12,.78));
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:660px; margin-inline:auto; }
+  .hero .rule{ width:1px; height:34px; background:var(--gold); margin:0 auto 26px; }
+  .hero .badge{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.2em;
+    color:var(--gold); margin-bottom:20px;
+  }
+  .hero h1{ font-size:clamp(30px,5.4vw,48px); line-height:1.45; margin-bottom:22px; color:#fff; }
+  .hero h1 span{ color:var(--gold); }
+  .hero p.lead{
+    font-size:15.5px; color:rgba(255,255,255,.86); margin-bottom:34px;
+    max-width:460px; margin-inline:auto;
+  }
+  .hero .actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hero .btn{ border-color:#fff; color:#fff; }
+  .hero .btn:hover{ background:#fff; color:var(--accent-deep); }
+  .hero .btn.solid{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .hero .btn.solid:hover{ background:var(--accent-deep); border-color:var(--accent-deep); }
+  @media (max-width:820px){
+    .hero{ min-height:420px; padding-block:76px 68px; }
+  }
+
+  @keyframes heroFadeIn{
+    from{ opacity:0; transform:translateY(16px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .hero-inner > *{
+    opacity:0;
+    animation:heroFadeIn .8s ease forwards;
+  }
+  .hero-inner > *:nth-child(1){ animation-delay:.05s; }
+  .hero-inner > *:nth-child(2){ animation-delay:.18s; }
+  .hero-inner > *:nth-child(3){ animation-delay:.31s; }
+  .hero-inner > *:nth-child(4){ animation-delay:.44s; }
+  .hero-inner > *:nth-child(5){ animation-delay:.57s; }
+  @media (prefers-reduced-motion: reduce){
+    .hero-inner > *{ opacity:1; animation:none; }
+  }
+
+  /* ---------- SECTION generic ---------- */
+  section{ padding-block:78px; }
+  .section-head{ max-width:600px; margin-bottom:46px; }
+  .section-head h2{ font-size:clamp(24px,3.6vw,34px); margin-top:14px; }
+  .section-head p{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; }
+
+  /* ---------- INTRO VIDEO ---------- */
+  .video-band{ padding:0; border-bottom:1px solid var(--line); line-height:0; }
+  .video-band video{
+    display:block; width:100%; height:auto;
+    max-height:70vh; object-fit:cover;
+  }
+  @media (max-width:820px){ .video-band video{ max-height:42vh; } }
+  .video-band-caption{
+    line-height:1.5; text-align:center;
+    padding:14px 20px; font-size:13.5px;
+    color:var(--ink-soft); background:var(--bg, #fff);
+  }
+
+  /* ---------- ABOUT & GREETING ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  .about-copy p{ color:var(--ink-soft); font-size:14.5px; margin-bottom:16px; }
+  .about-copy p:last-child{ margin-bottom:0; }
+  .stat-row{ display:flex; gap:0; margin-top:30px; border-top:1px solid var(--line); padding-top:22px; }
+  .stat{ flex:1; padding-inline:16px; border-left:1px solid var(--line); text-align:center; }
+  .stat:first-child{ border-left:none; padding-left:0; }
+  .stat b{ display:block; font-family:'Gowun Batang',serif; font-size:26px; color:var(--accent); }
+  .stat span{ display:block; font-size:11.5px; line-height:1.4; color:var(--ink-soft); letter-spacing:.05em; }
+
+  .greeting-card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:38px 34px;
+    position:relative;
+  }
+  .greeting-card .quote-mark{
+    font-family:'Gowun Batang',serif; font-size:52px; color:var(--gold); line-height:1;
+    margin-bottom:6px; display:block;
+  }
+  .greeting-card p{ font-size:14.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .greeting-card .sign{ margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .sign .name{ font-family:'Gowun Batang',serif; font-weight:700; font-size:16px; color:var(--ink); }
+  .sign .role{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy-video{
+    position:relative; overflow:hidden;
+    min-height:520px;
+    display:flex; align-items:center;
+  }
+  .phil-video{
+    position:absolute; inset:0; z-index:0;
+    width:100%; height:100%; object-fit:cover;
+  }
+  .philosophy-video::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(20,17,12,.62), rgba(20,17,12,.8));
+  }
+  .philosophy-video > .wrap{ position:relative; z-index:2; width:100%; }
+  .philosophy-video .section-head h2{ color:#fff; }
+  .philosophy-video .section-head p{ color:rgba(255,255,255,.86); }
+  .philosophy-video .phil-card h3{ color:#fff; }
+  .philosophy-video .phil-card p{ color:rgba(255,255,255,.82); }
+  @media (max-width:820px){ .philosophy-video{ min-height:420px; } }
+
+  /* ---------- WHY THEATER VIDEO BG ---------- */
+  .why-theater-video{
+    position:relative; overflow:hidden;
+    min-height:520px;
+  }
+  .why-video{
+    position:absolute; inset:0; z-index:0;
+    width:100%; height:100%; object-fit:cover;
+  }
+  .why-theater-video::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(20,17,12,.62), rgba(20,17,12,.8));
+  }
+  .why-theater-video > .wrap{ position:relative; z-index:2; width:100%; }
+  .why-theater-video .section-head h2{ color:#fff; }
+  .why-theater-video .section-head p{ color:rgba(255,255,255,.86); }
+  .why-theater-video .phil-card h3{ color:#fff; }
+  .why-theater-video .phil-card p{ color:rgba(255,255,255,.82); }
+
+  .phil-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:12px; }
+  .phil-card{ text-align:center; padding-inline:8px; }
+  .phil-num{
+    display:block; font-family:'Gowun Batang',serif; font-size:22px; color:var(--gold);
+    margin-bottom:14px;
+  }
+  .phil-card h3{ font-size:18px; margin-bottom:12px; }
+  .phil-card p{ font-size:13.5px; color:var(--ink-soft); }
+  @media (max-width:820px){ .phil-grid{ grid-template-columns:1fr; gap:32px; } }
+  #why-theater .phil-grid{ grid-template-columns:repeat(4,1fr); max-width:1080px; margin-inline:auto; row-gap:40px; }
+  @media (max-width:1000px){ #why-theater .phil-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ #why-theater .phil-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PROGRAMS ---------- */
+  .programs-band{ background:var(--paper-2); }
+  .programs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .program-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:22px 20px;
+    display:flex; flex-direction:column; gap:10px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .program-card:hover, .program-card:focus-visible{ background:var(--paper-2); }
+  .program-card:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .program-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .program-card h3{ font-size:16px; }
+  .program-card p{ font-size:13px; color:var(--ink-soft); flex:1; }
+  .program-card .more{ font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .program-tag{
+    font-size:10px; font-weight:700; letter-spacing:.04em;
+    padding:3px 9px; white-space:nowrap;
+  }
+  .program-tag.now{ background:var(--accent); color:var(--paper); }
+  .program-tag.soon{ border:1px solid var(--line); color:var(--ink-soft); }
+  @media (max-width:920px){ .programs-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .programs-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- TEAM ---------- */
+  .team-band{ background:var(--paper-2); }
+  .team-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .team-card{
+    background:var(--paper);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:34px 26px;
+    text-align:center;
+  }
+  .team-card .avatar{
+    width:64px; height:64px; margin:0 auto 18px;
+    border:1.5px solid var(--accent);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Gowun Batang',serif; font-size:20px; font-weight:700; color:var(--accent);
+  }
+  .team-card h3{ font-size:18px; margin-bottom:4px; }
+  .team-card .role{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .team-card p{ font-size:13.5px; color:var(--ink-soft); }
+  .team-card[data-class]{ cursor:pointer; }
+  .team-card .more{
+    display:inline-flex; margin-top:10px;
+    font-size:12px; font-weight:700; color:var(--ink-soft);
+  }
+  @media (max-width:920px){ .team-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .team-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- CURRICULUM ---------- */
+  .curri-band{ background:var(--paper-2); }
+  .curri-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .curri-card{
+    background:var(--paper);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:30px 24px;
+    display:flex; flex-direction:column; gap:14px;
+    min-height:220px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .curri-card:hover, .curri-card:focus-visible{ background:var(--paper-2); }
+  .curri-card:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .curri-card .num{ font-family:'Gowun Batang',serif; font-size:13px; color:var(--gold); letter-spacing:.1em; }
+  .curri-card h3{ font-size:19px; }
+  .curri-card p{ font-size:13.5px; color:var(--ink-soft); flex:1; }
+  .curri-card .tag{
+    align-self:flex-start; font-size:10.5px; font-weight:700; letter-spacing:.06em;
+    color:var(--accent); border:1px solid var(--accent); padding:4px 10px;
+  }
+  .curri-card .more{
+    font-size:12px; font-weight:700; color:var(--ink-soft);
+    display:inline-flex; align-items:center; gap:4px;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .sched-legend{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .sched-tag{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:10.5px; font-weight:700; letter-spacing:.04em;
+    padding:4px 10px; border:1px solid currentColor;
+  }
+  .sched-tag::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+  .sched-tag.t-sjy{ color:var(--accent); }
+  .sched-tag.t-bsy{ color:var(--gold); }
+  .sched-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .sched-grid{
+    display:grid; grid-template-columns:repeat(7,minmax(126px,1fr));
+    gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);
+    min-width:880px;
+  }
+  .sched-day{ border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  .sched-day-head{
+    padding:12px 8px; text-align:center;
+    font-size:11px; font-weight:700; letter-spacing:.08em;
+    color:var(--ink-soft); border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .sched-day.is-weekend .sched-day-head{ color:var(--accent); }
+  .sched-item{
+    padding:10px 9px; border-bottom:1px solid var(--line);
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .sched-item-empty{ flex:1; }
+  .sched-time{ font-family:'Gowun Batang',serif; font-size:12px; color:var(--gold); }
+  .sched-name{ font-size:12.5px; font-weight:700; line-height:1.35; }
+  .sched-name small{ display:block; font-weight:400; color:var(--ink-soft); font-size:10.5px; margin-top:2px; }
+  .sched-badges{ display:flex; gap:4px; flex-wrap:wrap; }
+  .sched-badges .sched-tag{ font-size:9.5px; padding:3px 7px; }
+  .sched-new{
+    display:inline-flex; align-items:center;
+    font-size:9px; font-weight:700; color:var(--paper); background:var(--accent);
+    padding:3px 6px; letter-spacing:.05em;
+  }
+  @media (max-width:560px){
+    .sched-grid{ min-width:820px; }
+  }
+
+  /* ---------- CLASS DETAIL OVERLAY ---------- */
+  .detail-overlay{ position:fixed; inset:0; z-index:100; }
+  .detail-backdrop{
+    position:absolute; inset:0;
+    background:rgba(20,17,12,.55);
+  }
+  .detail-panel{
+    position:absolute; top:0; right:0; bottom:0;
+    width:min(460px, 100%);
+    background:var(--paper);
+    padding:64px 34px 34px;
+    padding-top:calc(64px + env(safe-area-inset-top,0px));
+    overflow-y:auto;
+    box-shadow:-12px 0 40px rgba(0,0,0,.18);
+  }
+  .detail-close{
+    position:absolute; top:20px; right:20px;
+    width:36px; height:36px; border-radius:50%;
+    background:var(--paper-2); border:1px solid var(--line);
+    color:var(--ink); font-size:15px; cursor:pointer;
+  }
+  .detail-close:hover{ background:var(--line); }
+  .detail-back{
+    background:none; color:var(--ink-soft); border-color:var(--line);
+    font-family:'Noto Sans KR',sans-serif; cursor:pointer;
+  }
+  .detail-back:hover{ background:var(--paper-2); color:var(--ink); }
+  .back-to-top{
+    position:fixed; right:24px; bottom:24px; z-index:60;
+    width:46px; height:46px; border-radius:50%;
+    background:var(--accent); color:#fff; border:none;
+    font-size:18px; cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.22);
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+  .back-to-top:hover{ filter:brightness(1.08); }
+  .detail-photo{ margin:14px 0 4px; }
+  .detail-photo img{
+    width:92px; height:92px; border-radius:50%;
+    object-fit:cover; border:2px solid var(--accent);
+    display:block;
+  }
+  .detail-hero{ position:relative; }
+  .detail-video{ display:none; }
+  .detail-panel.has-video .detail-hero{
+    margin:-64px -34px 20px;
+    padding:64px 34px 26px;
+    padding-top:calc(64px + env(safe-area-inset-top,0px));
+    overflow:hidden; aspect-ratio:16/9;
+    display:flex; flex-direction:column; justify-content:flex-end;
+  }
+  .detail-panel.has-video .detail-video{
+    display:block; position:absolute; inset:0; z-index:0;
+    width:100%; height:100%; object-fit:contain;
+  }
+  .detail-panel.has-video .detail-hero::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(20,17,12,.18), rgba(20,17,12,.74));
+  }
+  .detail-panel.has-video .detail-hero .eyebrow,
+  .detail-panel.has-video .detail-hero h3{
+    position:relative; z-index:2; color:#fff;
+  }
+  /* ---------- CHANNELS ---------- */
+  .channel-band{ background:var(--paper-2); }
+  .channel-grid{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:40px; }
+  .channel-card{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    width:152px; padding:26px 16px;
+    background:var(--paper); border:1px solid var(--line);
+    text-decoration:none; color:var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .channel-card:hover{ transform:translateY(-4px); box-shadow:0 12px 26px rgba(0,0,0,.1); border-color:var(--gold); }
+  .channel-card .icon-btn{ width:50px; height:50px; font-size:18px; }
+  .channel-card .ch-name{ font-weight:700; font-size:14.5px; }
+  .channel-card .ch-desc{ font-size:12px; color:var(--ink-soft); text-align:center; }
+  @media (max-width:560px){
+    .channel-grid{ gap:12px; }
+    .channel-card{ width:130px; padding:20px 12px; }
+  }
+
+  /* ---------- NOTICE ---------- */
+  .notice-tabs{ display:flex; justify-content:center; gap:10px; margin-top:36px; flex-wrap:wrap; }
+  .notice-tab{
+    padding:10px 22px; border:1px solid var(--line); background:var(--paper);
+    color:var(--ink-soft); font-family:'Noto Sans KR',sans-serif; font-size:13.5px; font-weight:700;
+    cursor:pointer; border-radius:999px; transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .notice-tab:hover{ border-color:var(--gold); }
+  .notice-tab.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .notice-list{ max-width:720px; margin:28px auto 0; display:flex; flex-direction:column; gap:10px; }
+  .notice-item{ border:1px solid var(--line); background:var(--paper); padding:0 20px; }
+  .notice-item summary{
+    padding:16px 0; cursor:pointer; font-weight:700; font-size:14.5px;
+    list-style:none; display:flex; align-items:baseline; gap:14px;
+  }
+  .notice-item summary::-webkit-details-marker{ display:none; }
+  .notice-cat{
+    font-family:'Noto Sans KR',sans-serif; font-size:11px; font-weight:700; color:var(--accent);
+    border:1px solid var(--accent); border-radius:999px; padding:2px 10px; flex-shrink:0;
+  }
+  .notice-date{ font-family:'Gowun Batang',serif; font-size:12px; color:var(--gold); flex-shrink:0; }
+  .notice-item summary .n-title{ flex:1; }
+  .notice-item p{ padding:0 0 14px; font-size:13.5px; color:var(--ink-soft); }
+  .notice-empty{ text-align:center; color:var(--ink-soft); font-size:13.5px; padding:40px 0; border:1px dashed var(--line); }
+  .notice-more{
+    display:block; margin:20px auto 0; padding:11px 32px;
+    border:1.5px solid var(--accent); background:transparent; color:var(--accent);
+    font-family:'Noto Sans KR',sans-serif; font-weight:700; font-size:13px; letter-spacing:.04em;
+    cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .notice-more:hover{ background:var(--accent); color:var(--paper); }
+  .notice-kakao-link{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 16px 8px 12px; margin:0 0 18px;
+    background:#FEE500; color:#3A1D1D;
+    border-radius:999px; font-size:12.5px; font-weight:700;
+    transition:filter .15s ease;
+  }
+  .notice-kakao-link:hover{ filter:brightness(.94); }
+  .notice-kakao-link svg{ flex-shrink:0; }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .scroll-reveal{
+    opacity:0;
+    transform:translateY(calc(48px + 2cm));
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .scroll-reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scroll-reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-tabs{ display:flex; justify-content:center; gap:10px; margin-top:36px; flex-wrap:wrap; }
+  .faq-tab{
+    padding:10px 22px; border:1px solid var(--line); background:var(--paper);
+    color:var(--ink-soft); font-family:'Noto Sans KR',sans-serif; font-size:13.5px; font-weight:700;
+    cursor:pointer; border-radius:999px; transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .faq-tab:hover{ border-color:var(--gold); }
+  .faq-tab.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .faq-list{ max-width:720px; margin:28px auto 0; display:flex; flex-direction:column; gap:10px; }
+  .faq-item{ border:1px solid var(--line); background:var(--paper); padding:0 20px; }
+  .faq-item summary{
+    padding:16px 0; cursor:pointer; font-weight:700; font-size:14.5px;
+    list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"+"; color:var(--gold); font-size:18px; flex-shrink:0; }
+  .faq-item[open] summary::after{ content:"–"; }
+  .faq-item p{ padding:0 0 18px; font-size:13.5px; color:var(--ink-soft); }
+
+  /* ---------- HOW TO START (usage flow) ---------- */
+  .flow-row{ display:flex; align-items:stretch; gap:0; margin-top:44px; flex-wrap:wrap; justify-content:center; }
+  .flow-step{
+    flex:1 1 200px; max-width:230px;
+    background:var(--paper); border:1px solid var(--line);
+    padding:26px 20px; text-align:center;
+  }
+  .flow-num{
+    display:flex; align-items:center; justify-content:center;
+    width:34px; height:34px; margin:0 auto 14px;
+    border-radius:50%; border:1.5px solid var(--accent);
+    font-family:'Gowun Batang',serif; font-weight:700; color:var(--accent); font-size:15px;
+  }
+  .flow-step h3{ font-size:16px; margin-bottom:8px; }
+  .flow-step p{ font-size:13px; color:var(--ink-soft); }
+  .flow-arrow{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-size:20px; padding:0 6px;
+    flex:0 0 auto;
+  }
+  @media (max-width:820px){
+    .flow-row{ flex-direction:column; align-items:center; }
+    .flow-arrow{ transform:rotate(90deg); padding:4px 0; }
+    .flow-step{ max-width:320px; width:100%; }
+  }
+  #detailTitle{ font-size:26px; margin:12px 0 20px; }
+  .detail-body p{ font-size:14.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .detail-history{ margin:4px 0 22px; }
+  .detail-history:empty{ display:none; }
+  .detail-history h4{
+    font-family:'Gowun Batang',serif; font-size:14px; font-weight:700;
+    color:var(--ink); margin-bottom:10px;
+  }
+  .detail-history ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .detail-history li{
+    display:flex; align-items:baseline; gap:8px;
+    font-size:13px; color:var(--ink-soft);
+    padding-bottom:7px; border-bottom:1px dashed var(--line);
+  }
+  .detail-history li:last-child{ border-bottom:none; padding-bottom:0; }
+  .detail-history li b{
+    font-family:'Gowun Batang',serif; color:var(--accent); min-width:32px; flex-shrink:0;
+  }
+  .detail-history li .sub{ color:var(--ink-soft); opacity:.8; }
+  .detail-history li.upcoming b{ color:var(--gold); }
+  .detail-history .tag-soon{
+    font-size:9.5px; font-weight:700; letter-spacing:.04em;
+    border:1px solid var(--gold); color:var(--gold);
+    padding:1px 7px; white-space:nowrap;
+  }
+  .detail-posters{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px 10px;
+    margin:18px 0 18px;
+  }
+  .detail-posters:empty{ display:none; }
+  .detail-posters figure{ margin:0; }
+  .detail-posters img{
+    width:100%; height:auto; object-fit:contain;
+    border:1px solid var(--line); display:block;
+  }
+  .detail-posters figcaption{
+    margin-top:6px; font-size:11.5px; line-height:1.4; color:var(--ink-soft); text-align:center;
+  }
+  .detail-posters figcaption.cap-tight{
+    letter-spacing:-0.02em; font-size:10.5px;
+  }
+  .detail-posters figure.has-video .poster-play-btn{
+    position:relative; display:block; cursor:pointer;
+  }
+  .detail-posters figure.has-video .poster-play-btn::before{
+    content:""; position:absolute; inset:0;
+    background:rgba(20,17,12,.28); transition:background .15s ease;
+  }
+  .detail-posters figure.has-video .poster-play-btn:hover::before{
+    background:rgba(20,17,12,.45);
+  }
+  .detail-posters figure.has-video .poster-play-btn::after{
+    content:""; position:absolute; top:50%; left:50%;
+    width:0; height:0;
+    border-style:solid; border-width:9px 0 9px 15px;
+    border-color:transparent transparent transparent #fff;
+    transform:translate(-42%,-50%);
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));
+  }
+  .detail-meta{
+    display:flex; flex-direction:column; gap:8px;
+    margin:22px 0 28px; padding:18px 20px;
+    background:var(--paper-2); border:1px solid var(--line);
+  }
+  .detail-meta div{ font-size:13px; color:var(--ink-soft); }
+  .detail-meta b{ color:var(--ink); font-weight:700; }
+  .detail-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  @media (max-width:520px){
+    .detail-panel{ width:100%; padding:56px 22px 28px; padding-top:calc(56px + env(safe-area-inset-top,0px)); }
+    .detail-panel.has-video .detail-hero{
+      margin:-56px -22px 20px;
+      padding:56px 22px 22px;
+      padding-top:calc(56px + env(safe-area-inset-top,0px));
+    }
+  }
+  @media (max-width:920px){ .curri-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .curri-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .gal-card{
+    aspect-ratio:3/4;
+    position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:16px;
+    border:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .gal-card span.cap{
+    position:relative; font-size:12.5px; font-weight:700; color:var(--ink);
+    font-family:'Gowun Batang',serif;
+  }
+  .gal-card::before{ content:""; position:absolute; inset:10px; border:1px solid var(--gold); opacity:.5; pointer-events:none; }
+  .gal-1{ background:radial-gradient(circle at 50% 25%, rgba(92,35,49,.18), transparent 62%), var(--paper-2); }
+  .gal-2{ background:repeating-linear-gradient(120deg, rgba(166,134,79,.22) 0 8px, transparent 8px 20px), var(--paper-2); }
+  .gal-3{ background:
+      radial-gradient(circle at 30% 30%, rgba(92,35,49,.16) 0 2px, transparent 3px) 0 0/24px 24px,
+      var(--paper-2); }
+  .gal-4{ background:conic-gradient(from 20deg at 50% 50%, rgba(166,134,79,.28), transparent 32%, transparent 68%, rgba(92,35,49,.22)), var(--paper-2); }
+  .gal-card.gal-photo{ cursor:pointer; padding:0; align-items:flex-end; }
+  .gal-card.gal-photo img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+    transform:translateX(1cm) scale(1.25);
+  }
+  .gal-card.gal-photo[data-gallery="showup"] img{
+    transform:none;
+    object-position:36% 50%;
+  }
+  .gal-card.gal-photo[data-gallery="growup"] img{
+    transform:scale(1.25);
+  }
+  .gal-card.gal-photo::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(to top, rgba(20,17,12,.72) 0%, rgba(20,17,12,.12) 45%, transparent 65%);
+  }
+  .gal-card.gal-photo span.cap{ position:relative; z-index:2; color:#fff; padding:16px; }
+  .gal-card.gal-photo::before{ z-index:2; }
+  .gal-count{
+    position:absolute; top:10px; right:10px; z-index:2;
+    background:rgba(20,17,12,.6); color:#fff; font-size:11px; font-weight:700;
+    padding:3px 9px; border-radius:20px;
+  }
+  .gal-card.gal-photo:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .gallery-note{ margin-top:18px; font-size:12.5px; color:var(--ink-soft); }
+  @media (max-width:820px){ .gallery-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .gallery-grid{ gap:10px; } .gal-card{ padding:12px; } .gal-card.gal-photo{ padding:0; } }
+
+  /* ---------- PHOTO LIGHTBOX ---------- */
+  .lightbox{ position:fixed; inset:0; z-index:110; }
+  .lightbox-backdrop{ position:absolute; inset:0; background:rgba(10,8,6,.88); }
+  .lightbox-body{
+    position:relative; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; padding:60px 20px 30px;
+  }
+  .lightbox-body img{
+    max-width:min(920px, 92vw); max-height:70vh; object-fit:contain;
+    box-shadow:0 12px 40px rgba(0,0,0,.4);
+  }
+  .lightbox-cap{ color:#fff; font-size:13px; opacity:.85; }
+  .lightbox-counter{ color:#fff; font-size:12px; opacity:.6; letter-spacing:.02em; }
+  .lightbox-close{
+    position:absolute; top:18px; right:18px;
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3);
+    color:#fff; font-size:16px; cursor:pointer;
+  }
+  .lightbox-close:hover{ background:rgba(255,255,255,.22); }
+  .lightbox-home{
+    position:absolute; top:18px; left:18px;
+    padding:9px 18px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3);
+    color:#fff; font-family:'Noto Sans KR',sans-serif; font-weight:700; font-size:12px; letter-spacing:.02em;
+    cursor:pointer;
+  }
+  .lightbox-home:hover{ background:rgba(255,255,255,.22); }
+  @media (max-width:560px){ .lightbox-home{ padding:7px 14px; font-size:11px; } }
+  .lightbox-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3);
+    color:#fff; font-size:18px; cursor:pointer;
+  }
+  .lightbox-nav:hover{ background:rgba(255,255,255,.22); }
+  .lightbox-prev{ left:16px; }
+  .lightbox-next{ right:16px; }
+  @media (max-width:560px){
+    .lightbox-nav{ width:38px; height:38px; }
+    .lightbox-prev{ left:6px; } .lightbox-next{ right:6px; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:16px; }
+  .info-card{
+    border:1px solid var(--line);
+    padding:26px 24px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .info-card .k{ font-size:10.5px; font-weight:700; letter-spacing:.14em; color:var(--gold); }
+  .info-card .v{ font-family:'Gowun Batang',serif; font-size:19px; font-weight:700; }
+  .info-card .v.small{ font-family:'Noto Sans KR',sans-serif; font-size:15px; font-weight:500; color:var(--ink-soft); }
+  a.v.small{ color:var(--accent); }
+  a.v.small:hover{ text-decoration:underline; }
+
+  .social-row{ display:flex; gap:10px; margin-top:6px; }
+  .icon-btn{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Gowun Batang',serif; font-weight:700; font-size:16px;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .icon-btn:hover{ transform:translateY(-2px); filter:brightness(.95); }
+  .icon-btn.kakao{ background:#FEE500; color:#3A1D1D; }
+  .icon-btn.instagram{ background:linear-gradient(135deg,#f5a623,#e0336c,#7c3aed,#4a5cd9); color:#fff; }
+  .icon-btn.naver{ background:#03C75A; color:#fff; }
+  .icon-btn.youtube{ background:#FF0000; color:#fff; }
+  .gallery-link{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    margin-top:18px;
+  }
+  .gallery-link .gl-label{ font-size:13px; color:var(--ink-soft); }
+  .contact-stack{ display:flex; flex-direction:column; gap:16px; }
+  .map-card{
+    border:1px solid var(--line);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/32px 32px,
+      var(--paper-2);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100%; padding:32px; text-align:center;
+    transition:background .15s ease;
+  }
+  .map-card:hover{ background-color:var(--line); }
+  .map-pin{ display:inline-flex; flex-direction:column; align-items:center; gap:12px; }
+  .map-pin .dot{
+    width:44px; height:44px; border:1.5px solid var(--accent); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+  .map-pin .addr{ font-family:'Gowun Batang',serif; font-weight:700; font-size:16px; }
+  .map-pin .sub{ font-size:12px; color:var(--ink-soft); }
+  @media (max-width:820px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--panel-bg); color:var(--panel-ink); padding-block:44px; }
+  .foot-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .foot-brand{ display:flex; align-items:center; gap:12px; }
+  .foot-brand img{ height:68px; filter:invert(1) hue-rotate(180deg) saturate(1.6) brightness(0.85); }
+  .foot-brand span{ font-size:12px; color:var(--panel-soft); }
+  footer .copyright{ font-size:11.5px; color:var(--panel-soft); }
+</style>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="PLAY UP 뮤지컬 연기학원 로고">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">학원소개</a></li>
+      <li><a href="#philosophy">교육철학</a></li>
+      <li><a href="#team">강사진</a></li>
+      <li><a href="#curriculum">커리큘럼</a></li>
+      <li><a href="#schedule">시간표</a></li>
+      <li><a href="#programs">프로그램</a></li>
+      <li><a href="#why-theater">연극을 하는 이유</a></li>
+      <li><a href="#gallery">갤러리</a></li>
+      <li><a href="#how-to-start">이용안내</a></li>
+      <li><a href="#channels">채널</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">오시는길</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <video class="hero-video" src="assets/video/hero-madrigal.mp4" muted loop playsinline aria-hidden="true"></video>
+    <div class="wrap hero-inner">
+      <div class="rule" aria-hidden="true"></div>
+      <span class="badge">MUSICAL ACTING ACADEMY · EST. 2023</span>
+      <h1>무대 위에서 자라는 아이,<br><span>PLAY UP</span>에서 시작합니다</h1>
+      <p class="lead">유아부터 성인까지,<br>노래와 연기로 배우는 표현력과 자신감.<br>경기 하남 미사의 PLAY UP 뮤지컬 연기학원입니다.</p>
+      <div class="actions">
+        <a class="btn solid" href="http://pf.kakao.com/_zLyRG/chat" target="_blank" rel="noopener">체험수업 신청</a>
+        <a class="btn" href="#curriculum">커리큘럼 보기</a>
+        <a class="btn" href="#contact">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="notice">
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">NOTICE</span>
+        <h2>공지사항</h2>
+        <p>휴강 · 이벤트 · 학원 소식을 가장 먼저 알려드립니다.</p>
+      </div>
+      <div class="notice-tabs" role="tablist">
+        <button class="notice-tab active" data-notice-cat="all" type="button">전체</button>
+        <button class="notice-tab" data-notice-cat="news" type="button">학원소식</button>
+        <button class="notice-tab" data-notice-cat="event" type="button">이벤트</button>
+        <button class="notice-tab" data-notice-cat="closure" type="button">휴강</button>
+      </div>
+      <div class="notice-list" id="noticeList"></div>
+      <button class="notice-more" id="noticeMoreBtn" type="button" hidden>더보기</button>
+    </div>
+  </section>
+
+  <section class="video-band">
+    <video src="assets/video/intro.mp4" muted loop playsinline controls aria-label="PLAY UP 뮤지컬 마틸다 공연 영상"></video>
+    <p class="video-band-caption">뮤지컬 &lt;When I Grow Up&gt; 하이라이트</p>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid scroll-reveal">
+      <div class="about-copy">
+        <span class="eyebrow">ABOUT PLAY UP</span>
+        <h2 style="margin-top:14px;">뮤지컬로 배우는<br>표현과 자신감</h2>
+        <p style="margin-top:18px;">PLAY UP 뮤지컬 연기학원은 2023년 문을 연 이후, 유아부터 성인까지 폭넓은 연령대가 노래하고 연기하며 스스로의 목소리를 찾아가는 공간입니다. 뮤지컬, 공연반, 오디션반, 특강까지 — 각자의 속도에 맞춰 무대 경험을 쌓아갈 수 있도록 커리큘럼을 구성했습니다.</p>
+        <p>수업 외에도 정기공연 GROW UP, 발표회 SHOW UP, 뮤지컬 콘텐츠, 콩쿠르, 오디션까지 다섯 가지 프로그램을 통해 배운 것을 실제 무대와 기회로 이어갑니다.</p>
+        <p>대표 김성겸을 비롯해 성지윤, 백승연 선생님이 함께 아이들의 성장을 가까이에서 지켜보고 있습니다.</p>
+        <div class="stat-row">
+          <div class="stat"><b>2023</b><span>개원 연도</span></div>
+          <div class="stat"><b>4</b><span>커리큘럼<br>트랙</span></div>
+          <div class="stat"><b>5</b><span>프로그램</span></div>
+          <div class="stat"><b>3</b><span>함께하는<br>스태프</span></div>
+        </div>
+      </div>
+      <div class="greeting-card">
+        <span class="quote-mark">"</span>
+        <p>무대 위에서 아이들은 대본 속 인물을 통해 스스로의 목소리를 찾습니다. 노래하고 연기하며, 실수해도 다시 일어서는 법을 몸으로 배우는 것 — 그것이 저희가 뮤지컬을 교육의 도구로 선택한 이유입니다.</p>
+        <p>2023년 문을 연 이후 지금까지, 아이 한 명 한 명이 무대 위에서 자신감을 얻는 순간을 함께 만들어가고 있습니다. 앞으로도 그 순간을 가장 가까이에서 응원하겠습니다.</p>
+        <div class="sign">
+          <div class="name">김성겸</div>
+          <div class="role">PLAY UP 뮤지컬 연기학원 대표</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy" class="philosophy-video">
+    <video class="phil-video" src="assets/video/moonlight.mp4" muted loop playsinline aria-hidden="true"></video>
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">PHILOSOPHY</span>
+        <h2>우리가 믿는 것</h2>
+        <p>PLAY UP이 뮤지컬을 교육의 도구로 삼은 이유입니다.</p>
+      </div>
+      <div class="phil-grid">
+        <div class="phil-card">
+          <span class="phil-num">Ⅰ</span>
+          <h3>표현하는 용기</h3>
+          <p>무대 위에서 아이들은 자신의 생각과 감정을 목소리와 몸짓으로 표현하는 법을 배웁니다. 정답을 말하는 것이 아니라, 자신만의 표현을 찾아가는 경험입니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅱ</span>
+          <h3>실수해도 괜찮은 무대</h3>
+          <p>연습과 리허설, 그리고 실제 공연까지 — 무대는 실수해도 다시 일어서는 법을 몸으로 익히는 공간입니다. 완벽함보다 도전한 경험을 더 소중히 여깁니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅲ</span>
+          <h3>함께 자라는 예술</h3>
+          <p>PLAY UP은 한 시기에 머무르지 않습니다. 뮤지컬 정규수업부터 공연반, 오디션반, 성인 특강까지 — 유아부터 성인까지 오랜 시간 함께 성장할 수 있는 커리큘럼을 갖췄습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="team-band">
+    <div class="wrap scroll-reveal">
+      <div class="section-head">
+        <span class="eyebrow">TEAM</span>
+        <h2>강사진 소개</h2>
+        <p>대표와 세 명의 선생님이 각자의 역할로 아이들의 무대를 함께 만듭니다.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" data-class="t-kim" role="button" tabindex="0">
+          <div class="avatar">김</div>
+          <h3>김성겸</h3>
+          <span class="role">대표 · 연출</span>
+          <p>배우 겸 연출가로, PLAY UP의 커리큘럼과 프로덕션 전체를 총괄합니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="team-card" data-class="t-seong" role="button" tabindex="0">
+          <div class="avatar">성</div>
+          <h3>성지윤</h3>
+          <span class="role">교육 총괄 원장</span>
+          <p>PLAY UP의 전체 교육 과정과 수업 운영을 총괄합니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="team-card" data-class="t-baek" role="button" tabindex="0">
+          <div class="avatar">백</div>
+          <h3>백승연</h3>
+          <span class="role">안무 감독</span>
+          <p>공연과 수업에 필요한 뮤지컬 안무를 만들고 지도합니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curriculum" class="curri-band">
+    <div class="wrap scroll-reveal">
+      <div class="section-head">
+        <span class="eyebrow">CURRICULUM</span>
+        <h2>수업 안내</h2>
+        <p>기초반(뮤지컬)과 심화반(오디션반 · 공연반)으로 나뉘며, 연령과 목표에 맞춰 정규수업부터 실전 오디션 준비까지 네 가지 트랙으로 운영합니다.</p>
+      </div>
+      <div class="curri-grid">
+        <div class="curri-card" data-class="musical" role="button" tabindex="0">
+          <span class="num">01</span>
+          <h3>뮤지컬</h3>
+          <p>한국어 대사와 노래로 진행되는 정규수업. 우리말로 편안하게 노래하고 연기하며 무대 경험을 쌓습니다.</p>
+          <span class="tag">한국어 진행</span>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="curri-card" data-class="performance" role="button" tabindex="0">
+          <span class="num">02</span>
+          <h3>공연반</h3>
+          <p>시즌마다 준비하는 정식 공연 프로덕션. 배역 오디션부터 무대 연습, 실제 공연까지 전 과정을 경험합니다.</p>
+          <span class="tag">프로덕션</span>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="curri-card" data-class="audition" role="button" tabindex="0">
+          <span class="num">03</span>
+          <h3>오디션반</h3>
+          <p>실전 오디션을 목표로 하는 심화반. 연기, 노래, 즉흥 표현 등 오디션 현장에서 필요한 역량을 집중 훈련합니다.</p>
+          <span class="tag">심화과정</span>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="curri-card" data-class="special" role="button" tabindex="0">
+          <span class="num">04</span>
+          <h3>특강</h3>
+          <p>방학 특강, 성인반, 개인레슨 등 시즌별로 열리는 단기 프로그램. 필요에 맞춰 유연하게 참여할 수 있습니다.</p>
+          <span class="tag">시즌 프로그램</span>
+          <span class="more">자세히 보기 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">SCHEDULE</span>
+        <h2>시간표</h2>
+        <p>2026년 9월 기준 정규 수업 시간표입니다. 자세한 일정과 빈 자리는 카카오톡 채널로 문의해 주세요.</p>
+      </div>
+      <div class="sched-legend">
+        <span class="sched-tag t-sjy">성지윤 T</span>
+        <span class="sched-tag t-bsy">백승연 T</span>
+      </div>
+      <div class="sched-scroll">
+        <div class="sched-grid">
+          <div class="sched-day">
+            <div class="sched-day-head">Monday</div>
+            <div class="sched-item">
+              <span class="sched-time">6:00~7:30</span>
+              <span class="sched-name">창작 공연반<small>7세, 초등(저)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day">
+            <div class="sched-day-head">Tuesday</div>
+            <div class="sched-item">
+              <span class="sched-time">4:30~6:30</span>
+              <span class="sched-name">오디션<small>(초등)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day">
+            <div class="sched-day-head">Wednesday</div>
+            <div class="sched-item">
+              <span class="sched-time">4:30~6:00</span>
+              <span class="sched-name">초등 연기</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">6:00~7:30</span>
+              <span class="sched-name">창작 공연반<small>7세, 초등(저)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day">
+            <div class="sched-day-head">Thursday</div>
+            <div class="sched-item">
+              <span class="sched-time">2:00~3:30</span>
+              <span class="sched-name">초등 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">4:00~5:00</span>
+              <span class="sched-name">유아 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-new">NEW</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">5:00~6:00</span>
+              <span class="sched-name">유아 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day">
+            <div class="sched-day-head">Friday</div>
+            <div class="sched-item">
+              <span class="sched-time">3:00~4:30</span>
+              <span class="sched-name">초등 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">4:30~6:30</span>
+              <span class="sched-name">오디션<small>(초등)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">7:30~9:00</span>
+              <span class="sched-name">원데이 리딩<small>(성인)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day is-weekend">
+            <div class="sched-day-head">Saturday</div>
+            <div class="sched-item">
+              <span class="sched-time">11:30~1:00</span>
+              <span class="sched-name">초등 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">1:20~2:20</span>
+              <span class="sched-name">유아 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">2:30~4:00</span>
+              <span class="sched-name">초등 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">4:00~7:00</span>
+              <span class="sched-name">연극 공연반<small>초등(고), 중등</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+          <div class="sched-day is-weekend">
+            <div class="sched-day-head">Sunday</div>
+            <div class="sched-item">
+              <span class="sched-time">10:30~12:00</span>
+              <span class="sched-name">창작 공연반<small>7세, 초등(저)</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">12:00~1:00</span>
+              <span class="sched-name">유아 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">1:00~2:00</span>
+              <span class="sched-name">유아 뮤지컬</span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span></div>
+            </div>
+            <div class="sched-item">
+              <span class="sched-time">2:00~6:00</span>
+              <span class="sched-name">뮤지컬 공연반<small>초등고</small></span>
+              <div class="sched-badges"><span class="sched-tag t-sjy">성지윤T</span><span class="sched-tag t-bsy">백승연T</span></div>
+            </div>
+            <div class="sched-item-empty"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-backdrop" data-close></div>
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="detail-close" type="button" data-close aria-label="닫기">✕</button>
+      <div class="detail-hero" id="detailHero">
+        <video class="detail-video" id="detailVideo" muted loop playsinline aria-hidden="true" hidden></video>
+        <span class="eyebrow" id="detailTag">CURRICULUM</span>
+        <div class="detail-photo" id="detailPhoto" hidden><img id="detailPhotoImg" alt="" loading="lazy"></div>
+        <h3 id="detailTitle">수업명</h3>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+      <div class="detail-history" id="detailHistory"></div>
+      <div class="detail-posters" id="detailPosters"></div>
+      <div class="detail-meta" id="detailMeta"></div>
+      <div class="detail-actions">
+        <a class="btn solid" href="http://pf.kakao.com/_zLyRG/chat" target="_blank" rel="noopener">카카오톡 문의</a>
+        <a class="btn" href="tel:031-793-1736">전화 문의</a>
+        <button class="btn detail-back" type="button" data-close>← 메인으로</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="photoLightbox" hidden>
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <div class="lightbox-body" role="dialog" aria-modal="true" aria-label="사진 보기">
+      <button class="lightbox-close" type="button" data-lb-close aria-label="닫기">✕</button>
+      <button class="lightbox-home" type="button" data-lb-close>← 메인으로</button>
+      <button class="lightbox-nav lightbox-prev" type="button" id="lbPrev" aria-label="이전 사진">‹</button>
+      <img id="lbImage" src="" alt="">
+      <button class="lightbox-nav lightbox-next" type="button" id="lbNext" aria-label="다음 사진">›</button>
+      <span class="lightbox-cap" id="lbCaption"></span>
+      <span class="lightbox-counter" id="lbCounter"></span>
+    </div>
+  </div>
+
+  <section id="programs" class="programs-band">
+    <div class="wrap scroll-reveal">
+      <div class="section-head">
+        <span class="eyebrow">PROGRAMS</span>
+        <h2>프로그램</h2>
+        <p>수업 외에 PLAY UP이 꾸준히 이어가는 프로젝트들입니다.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card" data-class="p-growup" role="button" tabindex="0">
+          <div class="program-top">
+            <h3>정기공연 GROW UP</h3>
+          </div>
+          <p>공연반 수업을 들은 아이들이 실제 무대에 올라 공연하는 정기 공연으로, 뮤지컬반·연극반으로 나뉘어 진행됩니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="program-card" data-class="p-showup" role="button" tabindex="0">
+          <div class="program-top">
+            <h3>발표회 SHOW UP</h3>
+          </div>
+          <p>정규 수업에 참여하는 아이들이 별도로 신청해 참가하는 발표회입니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="program-card" data-class="p-contents" role="button" tabindex="0">
+          <div class="program-top">
+            <h3>뮤지컬 콘텐츠 MUSICAL CONTENTS</h3>
+          </div>
+          <p>정규 수업에 참여하는 아이들이 별도로 신청해 참가하는 프로그램으로, 녹음실과 스튜디오에서 노래를 녹음하고 영상을 촬영합니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="program-card" data-class="p-competition" role="button" tabindex="0">
+          <div class="program-top">
+            <h3>콩쿠르 COMPETITION</h3>
+          </div>
+          <p>각종 콩쿠르 참가를 위한 준비와 지원 프로그램입니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+        <div class="program-card" data-class="p-audition" role="button" tabindex="0">
+          <div class="program-top">
+            <h3>오디션 AUDITION</h3>
+          </div>
+          <p>다양한 오디션 참가를 위한 준비와 지원 프로그램입니다.</p>
+          <span class="more">자세히 보기 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-theater" class="why-theater-video">
+    <video class="why-video" src="assets/video/brokenchair.mp4" muted loop playsinline aria-hidden="true"></video>
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">WHY THEATER</span>
+        <h2>연극을 하는 이유</h2>
+      </div>
+      <div class="phil-grid">
+        <div class="phil-card">
+          <span class="phil-num">Ⅰ</span>
+          <h3>두려움을 이겨내는 자기 효능감</h3>
+          <p>무대에 서는 두려움 앞에서, 아이들은 결국 해냈다는 자기 효능감을 얻습니다. 그 경험은 삶의 다른 도전 앞에서도 흔들리지 않는 힘이 됩니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅱ</span>
+          <h3>대답하는 연기</h3>
+          <p>연기는 리액션입니다. 상대의 말에 귀 기울이고 반응하는 법을 익히며, 아이들은 공연이 가까워질수록 더 좋은 대답을 하게 됩니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅲ</span>
+          <h3>감각을 깨우는 훈련</h3>
+          <p>표정과 몸짓, 소리의 크기까지 스스로 선택하고 통제하는 과정에서, 아이들은 자신의 감각과 감정을 몸으로 표현하는 법에 익숙해집니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅳ</span>
+          <h3>연극 = 메타인지</h3>
+          <p>대본을 분석하고 수십, 수백 번 반복해 연습하며, 자신의 연기를 한 걸음 떨어져 바라보는 힘을 기릅니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅴ</span>
+          <h3>타인에 대한 공감</h3>
+          <p>인물의 상황을 구체적이고 감각적으로 상상하며 그 입장에 온전히 집중하는 과정에서, 아이들은 진짜 공감하는 법을 배웁니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅵ</span>
+          <h3>배려하는 마음</h3>
+          <p>"배우의 말은 듣는 사람을 위한 것"입니다. 의도를 분명하게 전달하는 훈련은 그 자체로 듣는 이에 대한 따뜻한 배려가 됩니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅶ</span>
+          <h3>분석에서 찾은 문해력</h3>
+          <p>대본을 읽고 인물의 의도와 숨은 의미를 몇 번이고 다시 들여다보는 과정을 거치며, 글을 읽는 태도 자체가 달라집니다.</p>
+        </div>
+        <div class="phil-card">
+          <span class="phil-num">Ⅷ</span>
+          <h3>다른 관점에서 시작하는 창의성</h3>
+          <p>정해진 답이 없는 대사와 상황 속에서 자신만의 관점을 찾아내는 경험이, 아이들 창의성의 시작이 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap scroll-reveal">
+      <div class="section-head">
+        <span class="eyebrow">GALLERY</span>
+        <h2>PLAY UP의 순간들</h2>
+        <p>공연반 무대, 발표회, 워크숍과 오디션 현장의 순간을 담습니다.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-card gal-photo" data-gallery="growup" role="button" tabindex="0" aria-label="공연반 무대 사진 24장 보기">
+          <img src="assets/gallery/growup-6.jpg" alt="공연반 무대 사진" loading="lazy">
+          <span class="gal-count">24</span>
+          <span class="cap">공연반 무대 GROW UP</span>
+        </div>
+        <div class="gal-card gal-photo" data-gallery="showup" role="button" tabindex="0" aria-label="정기 발표회 사진 7장 보기">
+          <img src="assets/gallery/showup-3.jpg" alt="정기 발표회 사진" loading="lazy">
+          <span class="gal-count">7</span>
+          <span class="cap">정기 발표회 SHOW UP</span>
+        </div>
+        <div class="gal-card gal-photo" data-gallery="content" role="button" tabindex="0" aria-label="뮤지컬 콘텐츠 사진 7장 보기">
+          <img src="assets/gallery/content-4.jpg" alt="뮤지컬 콘텐츠 사진" loading="lazy">
+          <span class="gal-count">7</span>
+          <span class="cap">뮤지컬 콘텐츠 MUSICAL CONTENTS</span>
+        </div>
+        <div class="gal-card gal-photo" data-gallery="audition" role="button" tabindex="0" aria-label="오디션 현장 사진 4장 보기">
+          <img src="assets/gallery/audition-3.jpg" alt="오디션 현장 사진" loading="lazy">
+          <span class="gal-count">4</span>
+          <span class="cap">오디션 현장 AUDITION</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-start">
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">HOW TO START</span>
+        <h2>이렇게 시작하세요</h2>
+        <p>문의부터 정규 수업 참여까지, 학부모님이 거치시는 과정입니다.</p>
+      </div>
+      <div class="flow-row">
+        <div class="flow-step">
+          <span class="flow-num">1</span>
+          <h3>문의</h3>
+          <p>카카오톡 채널 또는 전화로 이름 · 나이 · 연락처 · 희망일을 남겨주세요.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <span class="flow-num">2</span>
+          <h3>체험수업 &amp; 상담</h3>
+          <p>공연반을 제외한 모든 수업이 체험 가능합니다(초등반 4만원 · 유아반 3만원). 체험수업과 함께 방문 상담도 받아보실 수 있어요.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <span class="flow-num">3</span>
+          <h3>등록</h3>
+          <p>체험수업 당일 등록하시면 체험수업비는 무료입니다.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <span class="flow-num">4</span>
+          <h3>정규 수업 참여</h3>
+          <p>뮤지컬 · 공연반 · 오디션반 · 특강 중 원하시는 트랙으로 수업을 시작합니다.</p>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:center; margin-top:32px;">
+        <a class="btn solid" href="http://pf.kakao.com/_zLyRG/chat" target="_blank" rel="noopener">카카오톡 문의</a>
+        <a class="btn" href="tel:031-793-1736">전화 문의</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="channels" class="channel-band">
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">FOLLOW PLAY UP</span>
+        <h2>채널에서 더 가까이 만나요</h2>
+        <p>공연 영상, 발표회 소식, 학원의 일상을 채널에서 가장 먼저 확인하실 수 있어요.</p>
+      </div>
+      <div class="channel-grid">
+        <a class="channel-card" href="http://pf.kakao.com/_zLyRG/chat" target="_blank" rel="noopener">
+          <span class="icon-btn kakao" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 4C6.48 4 2 7.58 2 12c0 2.76 1.83 5.2 4.6 6.62-.2.75-.73 2.71-.84 3.13-.13.52.19.51.4.37.17-.11 2.7-1.83 3.8-2.58.66.1 1.34.15 2.04.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+          </span>
+          <span class="ch-name">카카오톡 채널</span>
+          <span class="ch-desc">문의 · 상담은 카카오톡으로</span>
+        </a>
+        <a class="channel-card" href="https://www.instagram.com/play_up_kidsmusical" target="_blank" rel="noopener">
+          <span class="icon-btn instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="ch-name">인스타그램</span>
+          <span class="ch-desc">일상과 무대 소식</span>
+        </a>
+        <a class="channel-card" href="https://naver.me/GDNILp0S" target="_blank" rel="noopener">
+          <span class="icon-btn naver" aria-hidden="true">N</span>
+          <span class="ch-name">네이버 플레이스</span>
+          <span class="ch-desc">리뷰 · 찾아오시는 길</span>
+        </a>
+        <a class="channel-card" href="https://youtube.com/@playupmusical?si=B_LkL1uoD-N9qGxU" target="_blank" rel="noopener">
+          <span class="icon-btn youtube" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.6 7.2s-.21-1.5-.87-2.16c-.83-.87-1.76-.87-2.19-.92C15.44 4 12 4 12 4h-.01s-3.44 0-6.54.12c-.43.05-1.36.05-2.19.92-.66.66-.87 2.16-.87 2.16S2.16 8.94 2.16 10.67v1.55c0 1.73.23 3.47.23 3.47s.21 1.5.87 2.16c.83.87 1.92.84 2.41.94 1.75.17 7.33.22 7.33.22s3.44-.01 6.54-.13c.43-.05 1.36-.05 2.19-.92.66-.66.87-2.16.87-2.16s.23-1.73.23-3.47v-1.55c0-1.73-.23-3.47-.23-3.47zM9.96 14.6V8.9l5.6 2.86-5.6 2.85z"/></svg>
+          </span>
+          <span class="ch-name">유튜브</span>
+          <span class="ch-desc">무대 영상 다시보기</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap scroll-reveal">
+      <div class="section-head" style="margin-inline:auto; text-align:center; max-width:560px;">
+        <span class="eyebrow" style="justify-content:center;">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+        <p>수업 · 등록 · 비용에 대해 자주 문의주시는 내용을 모았습니다.</p>
+      </div>
+      <div class="faq-tabs" role="tablist">
+        <button class="faq-tab active" data-faq-cat="class" type="button">수업</button>
+        <button class="faq-tab" data-faq-cat="register" type="button">체험</button>
+        <button class="faq-tab" data-faq-cat="price" type="button">비용</button>
+        <button class="faq-tab" data-faq-cat="consult" type="button">상담</button>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" data-faq-cat="class" open>
+          <summary>어떤 수업들이 있나요?</summary>
+          <p>뮤지컬(한국어), 공연반, 오디션반, 특강까지 네 가지 트랙으로 구성되어 있습니다. 나이에 따라 유아반(6-7세), 초등반(초등학생)으로 클래스가 나누어져 있습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="class">
+          <summary>공연반은 누구나 들을 수 있나요?</summary>
+          <p>공연반은 누구나 참여할 수 있는 시즌제 프로덕션 클래스입니다. 연극반은 초등 3학년 이상(6개월 연습), 뮤지컬반은 초등 1학년 이상(12개월 연습)으로 나뉩니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="class">
+          <summary>성인도 수업을 들을 수 있나요?</summary>
+          <p>네, 특강 프로그램에 성인 취미수업(뮤지컬 커버 · 콘서트, 연기 스터디)과 성인 공연반(뮤지컬반 · 연극반)이 마련되어 있습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="class">
+          <summary>예고 입시 준비도 가능한가요?</summary>
+          <p>네, 특강 프로그램에 뮤지컬과 · 연극영화과 입시를 위한 예고 입시반이 있습니다(주 2~3회 90분).</p>
+        </details>
+        <details class="faq-item" data-faq-cat="register" hidden>
+          <summary>체험수업은 어떻게 신청하나요?</summary>
+          <p>카카오톡 채널로 이름 · 나이 · 연락처 · 희망일을 남겨주시면 예약을 도와드립니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="register" hidden>
+          <summary>체험수업도 비용이 드나요?</summary>
+          <p>초등반 4만원, 유아반 3만원입니다. 체험수업 당일 등록하시면 체험수업비는 무료입니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="consult" hidden>
+          <summary>상담도 받을 수 있나요?</summary>
+          <p>네, 카카오채널로 예약하셔서 방문 상담을 받아보실 수 있습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="consult" hidden>
+          <summary>내향적인 아이도 가능한가요?</summary>
+          <p>네, 탐색시간이 약간 필요하다는 것 외에는 오히려 더 깊이 적응하는 경우가 많습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="consult" hidden>
+          <summary>전문적으로 뮤지컬을 하려는게 아니라도 수업 들을 수 있나요?</summary>
+          <p>네, 오디션반을 제외한 모든 수업은 아이들의 성장을 위한 취미수업입니다. 노래 · 춤 · 연기 등 기능적인 부분보다 자신감, 발표력, 창의성, 협동심 등의 예술성 발달을 위한 수업에 가깝습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="consult" hidden>
+          <summary>공연반은 뮤지컬 경험이 있어야 하나요?</summary>
+          <p>아닙니다, 뮤지컬을 처음 경험하는 아이들이 대부분입니다. 다만 아이들의 의지에 따라 배역이 달라질 수 있습니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="register" hidden>
+          <summary>공연반도 체험수업이 가능한가요?</summary>
+          <p>공연반은 오디션으로 배역을 정하는 프로덕션 클래스라 체험수업 대상에서는 제외됩니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="price" hidden>
+          <summary>뮤지컬 수강료는 얼마인가요?</summary>
+          <p>유아 10만원 · 초등 16만원(월)입니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="price" hidden>
+          <summary>공연반 비용은 어떻게 되나요?</summary>
+          <p>20~25만원이며, 작품별 무대 · 의상 등 제작비는 별도입니다. 방학 중 추가수업은 무료입니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="price" hidden>
+          <summary>성인 수업 비용은 얼마인가요?</summary>
+          <p>성인 취미수업(뮤지컬 커버 · 콘서트, 연기 스터디)은 각 주 1회 15만원, 성인 공연반은 20만원(제작비 별도)입니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="price" hidden>
+          <summary>예고 입시반 비용은 얼마인가요?</summary>
+          <p>주 2~3회 90분 기준 60만원입니다.</p>
+        </details>
+        <details class="faq-item" data-faq-cat="price" hidden>
+          <summary>오디션반 수강료는 얼마인가요?</summary>
+          <p>주 2회(2시간) 30만원입니다. 콩쿨 참가비용은 별도입니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap scroll-reveal">
+      <div class="section-head">
+        <span class="eyebrow">CONTACT US</span>
+        <h2>오시는 길 &amp; 문의</h2>
+        <p>전화와 카카오톡 채널로 편하게 문의해 주세요.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-stack">
+          <div class="info-card">
+            <span class="k">ADDRESS</span>
+            <span class="v" style="font-size:16px;">경기 하남시 미사강변한강로 270-1 3층 115호</span>
+          </div>
+          <div class="info-card">
+            <span class="k">PHONE</span>
+            <a class="v" href="tel:031-793-1736">031-793-1736</a>
+          </div>
+        </div>
+        <a class="map-card" href="https://naver.me/GDNILp0S" target="_blank" rel="noopener">
+          <div class="map-pin">
+            <div class="dot">◆</div>
+            <div class="addr">PLAY UP 뮤지컬 연기학원</div>
+            <div class="sub">경기 하남시 미사강변한강로 270-1<br>3층 115호</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="맨 위로 이동">↑</button>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="PLAY UP 로고">
+      <span>무대 위에서 자라는 아이들, PLAY <span style="color:#E4032E;">UP</span></span>
+    </div>
+    <div class="copyright">© 2026 PLAY UP 뮤지컬 연기학원. All rights reserved.</div>
+  </div>
+</footer>
+<script>
+(function(){
+  var CLASS_DATA = {
+    musical: {
+      tag: "01 · 한국어 진행",
+      title: "뮤지컬",
+      video: "assets/video/class-musical.mp4",
+      videoRatio: "16/9",
+      body: [
+        "한국어 대사와 노래로 진행되는 정규 뮤지컬 수업입니다. 우리말로 편안하게 노래하고 연기하며, 매주 정해진 요일에 차근차근 무대 경험을 쌓습니다.",
+        "언어의 장벽 없이 표현 자체에 집중하고 싶은 친구들에게 잘 맞는 트랙입니다."
+      ],
+      meta: [["대상","유아반 · 초등반"], ["진행","주 1회 정규 수업 (유아 60분 · 초등 90분)"], ["언어","한국어 대사 · 노래 중심"], ["내용","노래 · 안무 · 연기"], ["발표","매년 연말 발표회(SHOW UP)"], ["수강료","유아 10만원 · 초등 16만원 (월)"]]
+    },
+    performance: {
+      tag: "02 · 프로덕션",
+      title: "공연반",
+      video: "assets/video/class-performance.mp4",
+      videoRatio: "16/9",
+      body: [
+        "시즌마다 준비하는 정식 공연 프로덕션 클래스입니다. 오디션으로 배역을 정하고, 무대 연습과 리허설을 거쳐 실제 관객 앞에서 공연을 올립니다.",
+        "대본 분석부터 동선, 무대·의상 준비, 드레스 리허설까지 — 한 편의 작품을 완성해가는 전 과정을 경험합니다."
+      ],
+      meta: [["진행","시즌제 프로덕션"], ["특징","실제 공연 무대 경험"], ["연극반","2트랙 · 유아 공연반(7세~2학년) / 초등 공연반(3학년 이상) · 6개월 연습 (상반기 3월 · 하반기 9월 모집) · 토요일 3시간"], ["뮤지컬반","초등 1학년 이상 · 12개월 연습 (9월 모집) · 일요일 4시간"], ["비용","20~25만원 (작품별 무대·의상 등 제작비 별도) · 방학 중 추가수업 무료"]],
+      history: [
+        {no:"1st", title:"사랑을 주세요", sub:"연극 · 2025.02 · Lost in Yonkers"},
+        {no:"2nd", title:"When I GROW UP", sub:"뮤지컬 · 2025.08"},
+        {no:"3rd", title:"사랑을 주세요", sub:"연극 · 2026 · 재공연"},
+        {no:"4th", title:"마드리갈", sub:"뮤지컬 · 2026 · MADRIGAL"},
+        {no:"5th", title:"달빛도서관", sub:"창작연극 · 2026"},
+        {no:"6th", title:"부러진 의자", sub:"창작연극 · 2026"},
+        {no:"7th", title:"위키드", sub:"뮤지컬 · 2027", upcoming:true}
+      ]
+    },
+    audition: {
+      tag: "03 · 심화과정",
+      title: "오디션반",
+      body: [
+        "실전 오디션을 목표로 하는 심화반입니다. 연기, 노래, 즉흥 표현 등 오디션 현장에서 요구되는 역량을 집중적으로 훈련합니다.",
+        "짧은 시간 안에 자신을 표현하는 법, 긴장 속에서도 실력을 발휘하는 법을 함께 연습합니다."
+      ],
+      meta: [["대상","오디션 준비생"], ["진행","심화 훈련 과정"], ["초점","연기 · 노래 · 즉흥 표현"], ["수강료","주 2회(2시간) · 30만원"]],
+      historyTitle: "합격 소식",
+      history: [
+        {no:"오나윤", title:"'안나' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"김세아", title:"'엘사' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"이초희", title:"'엘사' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"하은", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김예린", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김세아", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김은솔", title:"최종 합격", sub:"2024 리틀 보이스 어린이 성우 10기"},
+        {no:"하은", title:"3차 합격", sub:"2025 뮤지컬 <빌리 엘리어트> (신시컴퍼니)"},
+        {no:"김은솔", title:"3차 합격", sub:"뮤지컬 <애니> 오디션 (YNK)"},
+        {no:"김하은", title:"합격", sub:"하남 소년소녀 합창단 (한국 예총 하남지회)"}
+      ]
+    },
+    special: {
+      tag: "04 · 시즌 프로그램",
+      title: "특강",
+      video: "assets/video/class-special.mp4",
+      videoRatio: "406/720",
+      body: [
+        "방학 특강, 성인반, 예고 입시반, 개인레슨 등 시즌별로 열리는 단기 프로그램입니다. 필요에 맞춰 유연하게 참여할 수 있습니다.",
+        "짧은 기간 집중적으로 뮤지컬을 경험해보고 싶은 분, 개인 맞춤 지도가 필요한 분 모두에게 열려 있습니다."
+      ],
+      meta: [
+        ["대상","전 연령 (성인 포함)"],
+        ["진행","시즌별 단기 프로그램"],
+        ["형태","그룹 · 개인레슨 선택 가능"],
+        ["성인 취미","뮤지컬 커버 · 뮤지컬 콘서트 (각 주 1회, 15만원) · 연기 스터디 (주 1회, 15만원)"],
+        ["성인 공연반","뮤지컬반 · 연극반 (20만원, 제작비 별도) · 연극반은 극단 <SWITCH UP>과 업무협약"],
+        ["예고 입시반","뮤지컬과 입시 · 연극영화과 입시 (각 주 2~3회 90분, 60만원)"]
+      ]
+    },
+    "p-growup": {
+      tag: "PROGRAM · GROW UP",
+      title: "정기공연 GROW UP",
+      video: "assets/video/class-growup.mp4",
+      videoRatio: "16/9",
+      body: [
+        "공연반 수업을 들은 아이들이 실제 무대에 올라 공연하는 정기 공연 프로그램입니다.",
+        "뮤지컬반과 연극반, 두 갈래로 나뉘어 진행됩니다. 뮤지컬반은 연 1회, 한 시즌(9월~다음해 8월) 동안 하나의 작품을 완성해 무대에 올리고, 연극반은 연 2회 별도의 프로덕션으로 진행됩니다.",
+        "대본 분석과 캐스팅, 연습과 리허설을 거쳐 관객 앞에서 완성된 작품을 선보이는 PLAY UP의 대표 시즌 프로덕션입니다."
+      ],
+      meta: [["대상","공연반 수강생"], ["형태","뮤지컬반(연 1회) · 연극반(연 2회)"]],
+      posters: [
+        {src:"assets/posters/1st-사랑을주세요.png", alt:"1st GROW UP 연극 사랑을 주세요(Lost in Yonkers) 포스터", caption:"1st · 사랑을 주세요"},
+        {src:"assets/posters/2nd-grow-up.jpg", alt:"2nd GROW UP When I Grow Up 포스터", caption:"2nd · When I GROW UP", youtube:"https://youtu.be/uLdXOMSLzXQ"},
+        {src:"assets/posters/3rd-사랑을주세요.png", alt:"3rd GROW UP 연극 사랑을 주세요 포스터", caption:"3rd · 사랑을 주세요", youtube:"https://youtu.be/6MylDmnYoFQ"},
+        {src:"assets/posters/4th-마드리갈.jpg", alt:"4th GROW UP 마드리갈(MADRIGAL) 포스터", caption:"4th · 마드리갈", youtube:"https://youtu.be/ku-hh2v4La4"},
+        {src:"assets/posters/5th-달빛도서관.jpg", alt:"5th GROW UP 창작연극 달빛도서관 포스터", caption:"5th · 달빛도서관", youtube:"https://youtu.be/agOfzql8Da0"},
+        {src:"assets/posters/6th-부러진의자.png", alt:"6th GROW UP 창작연극 부러진 의자 포스터", caption:"6th · 부러진 의자", youtube:"https://youtu.be/FRziR0Xf00c"}
+      ],
+      history: [
+        {no:"1st", title:"사랑을 주세요", sub:"연극 · 2025.02 · Lost in Yonkers"},
+        {no:"2nd", title:"When I GROW UP", sub:"뮤지컬 · 2025.08"},
+        {no:"3rd", title:"사랑을 주세요", sub:"연극 · 2026 · 재공연"},
+        {no:"4th", title:"마드리갈", sub:"뮤지컬 · 2026 · MADRIGAL"},
+        {no:"5th", title:"달빛도서관", sub:"창작연극 · 2026"},
+        {no:"6th", title:"부러진 의자", sub:"창작연극 · 2026"},
+        {no:"7th", title:"위키드", sub:"뮤지컬 · 2027", upcoming:true}
+      ]
+    },
+    "p-showup": {
+      tag: "PROGRAM · SHOW UP",
+      title: "발표회 SHOW UP",
+      video: "assets/video/class-showup.mp4",
+      videoRatio: "1688/720",
+      body: [
+        "정규 수업에 참여하는 아이들이 별도로 신청해 참가하는 연말 발표회입니다.",
+        "공연반이 아니어도, 정규 수업을 듣는 아이들 중 참가를 원하는 누구나 신청해 무대에 설 수 있는 기회입니다."
+      ],
+      meta: [["대상","정규 수업 수강생 (별도 신청)"], ["시기","연말"], ["참가비","15만원"]],
+      posters: [
+        {src:"assets/posters/showup-1st.png", alt:"SHOW UP 1st 2024년 쇼케이스 포스터", caption:"1st · 2024.05 SHOWCASE", youtube:"https://youtu.be/KNTfGaaO4_A?si=itRzDuZJ4krDs3lx"},
+        {src:"assets/posters/showup-2nd.png", alt:"SHOW UP 2nd 2025년 쇼케이스 포스터", caption:"2nd · 2025.11 SHOWCASE", youtube:"https://youtube.com/shorts/QVF6TKw1qBk?si=G069Xf35xrwDfTB-"}
+      ]
+    },
+    "p-contents": {
+      tag: "PROGRAM · MUSICAL CONTENTS",
+      title: "뮤지컬 콘텐츠",
+      video: "assets/video/class-contents.mp4",
+      videoRatio: "406/720",
+      body: [
+        "정규 수업에 참여하는 아이들이 별도로 신청해 참가하는 프로그램으로, 녹음실과 스튜디오에서 노래를 녹음하고 영상을 촬영합니다.",
+        "무대 공연과는 또 다른 방식으로, 자신만의 뮤지컬 콘텐츠를 기록하고 완성하는 경험을 제공하며, 1년에 2회 이상 진행됩니다."
+      ],
+      meta: [["대상","정규 수업 수강생 (별도 신청)"], ["진행","연 2회 이상"], ["형태","녹음 · 촬영"]],
+      posters: [
+        {src:"assets/posters/contents-revolting-children.jpg", alt:"뮤지컬 콘텐츠 마틸다 Revolting Chindren", caption:"Revolting Children\n마틸다", youtube:"https://youtu.be/bqlnr0rfntQ?si=uWi5x9wwPqxHyPA7"},
+        {src:"assets/posters/contents-naughty.jpg", alt:"뮤지컬 콘텐츠 마틸다 Naughty", caption:"Naughty\n마틸다", youtube:"https://youtu.be/z5pz52xXrFE?si=N2m46L5UaJrNEd3_"},
+        {src:"assets/posters/contents-part-of-your-world.jpg", alt:"뮤지컬 콘텐츠 인어공주 Part of Your World (녹음실)", caption:"Part of Your World (녹음실)\n인어공주", youtube:"https://youtu.be/OjexiRRn2zU?si=FVVcmPUg8IzWzM5R"},
+        {src:"assets/posters/contents-what-is-this-feeling.png", alt:"뮤지컬 콘텐츠 위키드 What is this feeling - Hamin, Seah (녹음실)", caption:"What is this feeling (녹음실)\n위키드", youtube:"https://youtu.be/IsxNdMLMkvY?si=5WjBinVnHE3SwtnW"},
+        {src:"assets/posters/contents-good-morning-baltimore.jpg", alt:"뮤지컬 콘텐츠 헤어스프레이 Good Morning Baltimore", caption:"Good Morning Baltimore\n헤어스프레이", youtube:"https://youtu.be/NIXV4KZ5Xsw?si=wp2bs4kvC13C0v0I"},
+        {src:"assets/posters/contents-ddomi.jpg", alt:"뮤지컬 콘텐츠 아기다람쥐 또미 - 김지아", caption:"아기다람쥐 또미\n김지아", youtube:"https://youtu.be/rUbgnWEMkPY?si=LfhbHvbbCJhBxKhF"},
+        {src:"assets/posters/contents-naughty-studio.jpg", alt:"뮤지컬 콘텐츠 마틸다 Naughty (녹음실)", caption:"Naughty (녹음실)\n마틸다", youtube:"https://youtu.be/c7C6meqxMYM"},
+        {src:"assets/posters/contents-good-morning-baltimore-studio.jpg", alt:"뮤지컬 콘텐츠 헤어스프레이 Good Morning Baltimore (녹음실)", caption:"Good Morning Baltimore (녹음실)\n헤어스프레이", youtube:"https://youtu.be/Uk6COXTQTJo"},
+        {src:"assets/posters/contents-revolting-children-studio.jpg", alt:"뮤지컬 콘텐츠 마틸다 Revolting Chindren (녹음실)", caption:"Revolting Children (녹음실)\n마틸다", youtube:"https://youtu.be/3XT6eXvZhJI"}
+      ]
+    },
+    "p-competition": {
+      tag: "PROGRAM · COMPETITION",
+      title: "콩쿠르",
+      video: "assets/video/class-competition.mp4",
+      videoRatio: "16/9",
+      body: [
+        "각종 콩쿠르 참가를 위한 준비와 지원 프로그램입니다.",
+        "참가를 원하는 학생에게 맞춰 연습과 준비 과정을 함께합니다."
+      ],
+      meta: [["형태","대회 참가 준비"]],
+      historyTitle: "수상 소식",
+      history: [
+        {no:"오나윤", title:"유치부 개인 우수상", sub:"제3회 Step on Stage"},
+        {no:"김은솔", title:"초등부 동상", sub:"2024 동아뮤지컬 콩쿨"},
+        {no:"김은솔", title:"1등 <CATCH YOUR DREAM>", sub:"2024 하남 뮤지컬캠프"},
+        {no:"플레이업1", title:"장려상(단체)", sub:"Little Musical Star (영어뮤지컬협회)"},
+        {no:"플레이업2", title:"본선 진출(단체)", sub:"Little Musical Star (영어뮤지컬협회)"},
+        {no:"오딘", title:"중등부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"고은재", title:"초등부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"권시호", title:"초등부 은상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"김세아", title:"초등부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"김은솔", title:"초등부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"이서령", title:"초등부 은상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"이하민", title:"초등부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"정윤아", title:"초등부 은상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"진도연", title:"초등부 은상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"김도하", title:"유치부 금상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"최지안", title:"대상", sub:"전국어린이영어뮤지컬대회"},
+        {no:"성지윤", title:"우수지도자상", sub:"전국어린이영어뮤지컬대회"}
+      ]
+    },
+    "p-audition": {
+      tag: "PROGRAM · AUDITION",
+      title: "오디션",
+      body: [
+        "다양한 오디션 참가를 위한 준비와 지원 프로그램입니다.",
+        "참가를 원하는 학생에게 맞춰 연습과 준비 과정을 함께합니다."
+      ],
+      meta: [["형태","오디션 준비 지원"]],
+      historyTitle: "합격 소식",
+      history: [
+        {no:"김민정", title:"한국애니메이션고등학교 영상연출과 합격", sub:"2026학년도"},
+        {no:"오세아", title:"한국애니메이션고등학교 영상연출과 합격", sub:"2024학년도"},
+        {no:"나은설", title:"계원예술고등학교 연극영화과 합격", sub:"2025학년도"},
+        {no:"나은설", title:"한림예술고등학교 뮤지컬과 합격", sub:"2025학년도"},
+        {no:"오나윤", title:"'안나' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"김세아", title:"'엘사' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"이초희", title:"'엘사' 역 1차 합격", sub:"2026 뮤지컬 <프로즌>"},
+        {no:"하은", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김예린", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김세아", title:"최종 합격", sub:"2025 뮤지컬 <반달> (마이무대)"},
+        {no:"김은솔", title:"최종 합격", sub:"2024 리틀 보이스 어린이 성우 10기"},
+        {no:"하은", title:"3차 합격", sub:"2025 뮤지컬 <빌리 엘리어트> (신시컴퍼니)"},
+        {no:"김은솔", title:"3차 합격", sub:"뮤지컬 <애니> 오디션 (YNK)"},
+        {no:"김하은", title:"합격", sub:"하남 소년소녀 합창단 (한국 예총 하남지회)"}
+      ]
+    },
+    "t-kim": {
+      tag: "TEAM · 연출",
+      title: "김성겸",
+      photo: "assets/team/kim-seonggyeom.png",
+      body: [
+        "배우 겸 연출가로, PLAY UP의 커리큘럼과 프로덕션 전체를 총괄합니다.",
+        "학력·경력\n동국대학교 연극학과 졸업 · 동 대학원 수료\n안양예술고등학교 연극영화과 강사\n서울실용음악고등학교 뮤지컬과 학과장\n백석예술대학교 뮤지컬과 외래교수\n극단 스위치업 대표\n플레이업 뮤지컬 연기학원 대표",
+        "연출\n뮤지컬 <하모니>(협력연출)\n뮤지컬 <용욱이의 편지>\n뮤지컬 <아름다운 별>\n뮤지컬 <좀비> 연출\n연극 <세자매>\n연극 <하녀들>\n연극 <사랑을 주세요> 외 다수"
+      ],
+      meta: [["역할","대표 · 연출"]]
+    },
+    "t-seong": {
+      tag: "TEAM · 음악감독",
+      title: "성지윤",
+      photo: "assets/team/seong-jiyoon.png",
+      body: [
+        "PLAY UP의 전체 교육 과정과 수업 운영을 총괄합니다.",
+        "학력·경력\n서경대학교 연기과 중퇴\n동원대학교 사회복지과 졸업\n경기도교육청 꿈의학교 뮤지컬 강사\n비영리단체 플레이업뮤지컬 대표\n플레이업 뮤지컬 연기학원 원장",
+        "배우\n뮤지컬 <살리에르>\n뮤지컬 <좀비>\n연극 <석전>\n연극 <하녀들>\n연극 <사랑을 주세요>"
+      ],
+      meta: [["역할","교육 총괄 원장"]]
+    },
+    "t-baek": {
+      tag: "TEAM · 안무",
+      title: "백승연",
+      photo: "assets/team/baek-seungyeon.png",
+      body: [
+        "공연과 수업에 필요한 뮤지컬 안무를 만들고 지도합니다.",
+        "학력\n군장대학교 뮤지컬방송연기계열 뮤지컬 전공\n명지대학교 음악학부 성악정공\n명지대학교 문화예술대학원 공연컨텐츠학과 석사",
+        "경력\n여주대학교 음악공연예술학과 강사\n경기 꿈의학교 '더 뮤지컬' 올숙업 안무감독\n뮤지컬 '태양의 꽃' 조안무\n'덴동어미화전가' 안무감독\n뮤지컬 'New 달을 품을 슈퍼맨' 조연출\n뮤지컬 '프리다' 조연출"
+      ],
+      meta: [["역할","안무 감독"]]
+    }
+  };
+
+  var overlay = document.getElementById("detailOverlay");
+  var panel = overlay.querySelector(".detail-panel");
+  var tagEl = document.getElementById("detailTag");
+  var titleEl = document.getElementById("detailTitle");
+  var bodyEl = document.getElementById("detailBody");
+  var metaEl = document.getElementById("detailMeta");
+  var postersEl = document.getElementById("detailPosters");
+  var historyEl = document.getElementById("detailHistory");
+  var photoEl = document.getElementById("detailPhoto");
+  var photoImgEl = document.getElementById("detailPhotoImg");
+  var videoEl = document.getElementById("detailVideo");
+  var heroEl = document.getElementById("detailHero");
+  var lastFocused = null;
+
+  function render(id){
+    var d = CLASS_DATA[id];
+    if(!d) return false;
+    tagEl.textContent = d.tag;
+    titleEl.textContent = d.title;
+    if(d.photo){
+      photoImgEl.src = d.photo;
+      photoImgEl.alt = d.title;
+      photoEl.hidden = false;
+    } else {
+      photoImgEl.src = "";
+      photoEl.hidden = true;
+    }
+    if(d.video){
+      videoEl.src = d.video;
+      videoEl.hidden = false;
+      heroEl.style.aspectRatio = d.videoRatio || "16/9";
+      panel.classList.add("has-video");
+    } else {
+      heroEl.style.aspectRatio = "";
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      videoEl.hidden = true;
+      panel.classList.remove("has-video");
+    }
+    bodyEl.innerHTML = "";
+    d.body.forEach(function(t){
+      var p = document.createElement("p");
+      var lines = String(t).split("\n");
+      lines.forEach(function(line, i){
+        if(i > 0) p.appendChild(document.createElement("br"));
+        p.appendChild(document.createTextNode(line));
+      });
+      bodyEl.appendChild(p);
+    });
+    metaEl.innerHTML = "";
+    d.meta.forEach(function(pair){
+      var row = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = pair[0] + " · ";
+      row.appendChild(b);
+      row.appendChild(document.createTextNode(pair[1]));
+      metaEl.appendChild(row);
+    });
+    historyEl.innerHTML = "";
+    if(d.history){
+      var h4 = document.createElement("h4");
+      h4.textContent = d.historyTitle || "공연 내역";
+      historyEl.appendChild(h4);
+      var ul = document.createElement("ul");
+      d.history.forEach(function(item){
+        var li = document.createElement("li");
+        if(item.upcoming) li.className = "upcoming";
+        var b = document.createElement("b");
+        b.textContent = item.no;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(item.title));
+        if(item.sub){
+          var sub = document.createElement("span");
+          sub.className = "sub";
+          sub.textContent = " (" + item.sub + ")";
+          li.appendChild(sub);
+        }
+        if(item.upcoming){
+          var tag = document.createElement("span");
+          tag.className = "tag-soon";
+          tag.textContent = "예정";
+          li.appendChild(document.createTextNode(" "));
+          li.appendChild(tag);
+        }
+        ul.appendChild(li);
+      });
+      historyEl.appendChild(ul);
+    }
+    postersEl.innerHTML = "";
+    if(d.posters){
+      d.posters.forEach(function(p){
+        var fig = document.createElement("figure");
+        var img = document.createElement("img");
+        img.src = p.src;
+        img.alt = p.alt || "";
+        img.loading = "lazy";
+        if(p.youtube){
+          fig.className = "has-video";
+          var playLink = document.createElement("a");
+          playLink.href = p.youtube;
+          playLink.target = "_blank";
+          playLink.rel = "noopener";
+          playLink.className = "poster-play-btn";
+          playLink.setAttribute("aria-label", (p.alt || "영상") + " 유튜브에서 보기");
+          playLink.appendChild(img);
+          fig.appendChild(playLink);
+        } else {
+          fig.appendChild(img);
+        }
+        var cap = document.createElement("figcaption");
+        if(p.tight) cap.className = "cap-tight";
+        var lines = (p.caption || "").split("\n");
+        lines.forEach(function(line, i){
+          if(i > 0) cap.appendChild(document.createElement("br"));
+          cap.appendChild(document.createTextNode(line));
+        });
+        fig.appendChild(cap);
+        postersEl.appendChild(fig);
+      });
+    }
+    return true;
+  }
+
+  function openDetail(id, pushHash){
+    if(!render(id)) return;
+    lastFocused = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    if(pushHash !== false){
+      history.pushState({classDetail:id}, "", "#class-" + id);
+    }
+    panel.scrollTop = 0;
+    overlay.querySelector(".detail-close").focus();
+    if(videoEl && !videoEl.hidden){
+      var playPromise = videoEl.play();
+      if(playPromise && playPromise.catch){ playPromise.catch(function(){}); }
+    }
+  }
+
+  function closeDetail(popHash){
+    if(overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    if(videoEl) videoEl.pause();
+    if(popHash !== false && /^#class-/.test(location.hash)){
+      history.pushState(null, "", location.pathname + location.search);
+    }
+    if(lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  document.querySelectorAll(".curri-card, .program-card, .team-card[data-class]").forEach(function(card){
+    card.addEventListener("click", function(){
+      openDetail(card.getAttribute("data-class"));
+    });
+    card.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        openDetail(card.getAttribute("data-class"));
+      }
+    });
+  });
+
+  overlay.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){ closeDetail(); });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !overlay.hidden) closeDetail();
+  });
+
+  window.addEventListener("popstate", function(){
+    var m = /^#class-(.+)$/.exec(location.hash);
+    if(m && CLASS_DATA[m[1]]){
+      openDetail(m[1], false);
+    } else {
+      closeDetail(false);
+    }
+  });
+
+  var initial = /^#class-(.+)$/.exec(location.hash);
+  if(initial && CLASS_DATA[initial[1]]){
+    openDetail(initial[1], false);
+  }
+
+  /* ---------- PHOTO LIGHTBOX ---------- */
+  var GALLERY_PHOTOS = {
+    growup: [
+      {src:"assets/gallery/growup-1.jpg", alt:"공연반 무대 - 군무 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-2.jpg", alt:"공연반 무대 - 극 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-3.jpg", alt:"공연반 무대 - 군무 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-4.jpg", alt:"공연반 무대 - 커튼콜 단체사진", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-5.jpg", alt:"공연반 무대 - 극 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-6.jpg", alt:"공연반 무대 - 극 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-7.jpg", alt:"공연반 무대 - 동화극 단체 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-8.jpg", alt:"공연반 무대 - 독무대 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-9.jpg", alt:"공연반 무대 - 동화극 단체 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-10.jpg", alt:"공연반 무대 - 동화극 극 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-11.jpg", alt:"공연반 무대 - 극 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-12.jpg", alt:"공연반 무대 - 소품 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-13.jpg", alt:"공연반 무대 - 솔로 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-14.jpg", alt:"공연반 무대 - 동물 캐릭터 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-15.jpg", alt:"공연반 무대 - 동물 캐릭터 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-16.jpg", alt:"공연반 무대 - 조명 연출 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-17.jpg", alt:"공연반 무대 - 대사 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-18.jpg", alt:"공연반 무대 - 군무 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-19.jpg", alt:"공연반 무대 - 동물 캐릭터 단체 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-20.jpg", alt:"공연반 무대 - 단체 커튼콜 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-21.jpg", alt:"공연반 무대 - 듀엣 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-22.jpg", alt:"공연반 무대 - 단체 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-23.jpg", alt:"공연반 무대 - 솔로 장면", caption:"공연반 무대"},
+      {src:"assets/gallery/growup-24.jpg", alt:"공연반 무대 - 단체 군무 장면", caption:"공연반 무대"}
+    ],
+    showup: [
+      {src:"assets/gallery/showup-1.jpg", alt:"정기 발표회 - 합창 무대", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-2.jpg", alt:"정기 발표회 - 캐릭터 분장 무대", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-3.jpg", alt:"정기 발표회 - 단체 합창", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-4.jpg", alt:"정기 발표회 - 캐릭터 분장 독무대", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-5.jpg", alt:"정기 발표회 - 캐릭터 분장 무대", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-6.jpg", alt:"정기 발표회 - 캐릭터 분장 군무", caption:"정기 발표회"},
+      {src:"assets/gallery/showup-7.jpg", alt:"정기 발표회 - 단체 사진", caption:"정기 발표회"}
+    ],
+    audition: [
+      {src:"assets/gallery/audition-1.jpg", alt:"오디션 현장 - 콩쿠르 참가 현장", caption:"오디션 현장"},
+      {src:"assets/gallery/audition-2.jpg", alt:"오디션 현장 - 콩쿠르 참가 현장", caption:"오디션 현장"},
+      {src:"assets/gallery/audition-3.jpg", alt:"오디션 현장 - 콩쿠르 수상", caption:"오디션 현장"},
+      {src:"assets/gallery/audition-4.jpg", alt:"오디션 현장 - 오디션 참가 현장", caption:"오디션 현장"}
+    ],
+    content: [
+      {src:"assets/gallery/content-1.jpg", alt:"뮤지컬 콘텐츠 - 녹음실 보컬 레코딩", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-2.jpg", alt:"뮤지컬 콘텐츠 - 녹음실 보컬 레코딩", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-3.jpg", alt:"뮤지컬 콘텐츠 - 스튜디오 안무 촬영", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-4.jpg", alt:"뮤지컬 콘텐츠 - 단체 콘셉트 촬영", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-5.jpg", alt:"뮤지컬 콘텐츠 - 단체 콘셉트 촬영", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-6.jpg", alt:"뮤지컬 콘텐츠 - 녹음실 보컬 레코딩", caption:"뮤지컬 콘텐츠"},
+      {src:"assets/gallery/content-7.jpg", alt:"뮤지컬 콘텐츠 - 녹음실 보컬 레코딩", caption:"뮤지컬 콘텐츠"}
+    ]
+  };
+
+  var lb = document.getElementById("photoLightbox");
+  var lbImage = document.getElementById("lbImage");
+  var lbCaption = document.getElementById("lbCaption");
+  var lbCounter = document.getElementById("lbCounter");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+  var lbSet = [];
+  var lbIndex = 0;
+  var lbLastFocused = null;
+
+  function lbRender(){
+    var p = lbSet[lbIndex];
+    if(!p) return;
+    lbImage.src = p.src;
+    lbImage.alt = p.alt || "";
+    lbCaption.textContent = p.caption || "";
+    lbCounter.textContent = (lbIndex + 1) + " / " + lbSet.length;
+  }
+
+  function openLightbox(key, startIndex){
+    var set = GALLERY_PHOTOS[key];
+    if(!set || !set.length) return;
+    lbSet = set;
+    lbIndex = startIndex || 0;
+    lbLastFocused = document.activeElement;
+    lbRender();
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lightbox-close").focus();
+  }
+
+  function closeLightbox(){
+    if(lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if(lbLastFocused && lbLastFocused.focus) lbLastFocused.focus();
+  }
+
+  function lbStep(dir){
+    if(!lbSet.length) return;
+    lbIndex = (lbIndex + dir + lbSet.length) % lbSet.length;
+    lbRender();
+  }
+
+  document.querySelectorAll("[data-gallery]").forEach(function(card){
+    card.addEventListener("click", function(){
+      openLightbox(card.getAttribute("data-gallery"), 0);
+    });
+    card.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        openLightbox(card.getAttribute("data-gallery"), 0);
+      }
+    });
+  });
+
+  lb.querySelectorAll("[data-lb-close]").forEach(function(el){
+    el.addEventListener("click", closeLightbox);
+  });
+  lbPrev.addEventListener("click", function(){ lbStep(-1); });
+  lbNext.addEventListener("click", function(){ lbStep(1); });
+
+  document.addEventListener("keydown", function(e){
+    if(lb.hidden) return;
+    if(e.key === "Escape") closeLightbox();
+    if(e.key === "ArrowLeft") lbStep(-1);
+    if(e.key === "ArrowRight") lbStep(1);
+  });
+
+  var backToTop = document.getElementById("backToTop");
+  if(backToTop){
+    window.addEventListener("scroll", function(){
+      backToTop.classList.toggle("show", window.scrollY > 480);
+    });
+    backToTop.addEventListener("click", function(){
+      window.scrollTo({ top:0, behavior:"smooth" });
+    });
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  (function(){
+    var revealEls = document.querySelectorAll(".scroll-reveal");
+    if(!revealEls.length) return;
+    var started = false;
+    function startReveal(){
+      if(started) return;
+      started = true;
+      window.removeEventListener("scroll", startReveal);
+      window.removeEventListener("wheel", startReveal);
+      window.removeEventListener("touchmove", startReveal);
+      if("IntersectionObserver" in window){
+        var revealObserver = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold:0.15 });
+        revealEls.forEach(function(el){ revealObserver.observe(el); });
+      } else {
+        revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+      }
+    }
+    window.addEventListener("scroll", startReveal, { passive:true });
+    window.addEventListener("wheel", startReveal, { passive:true });
+    window.addEventListener("touchmove", startReveal, { passive:true });
+  })();
+
+  /* ---------- VIDEO PLAY ON SCROLL INTO VIEW ---------- */
+  (function(){
+    var videos = document.querySelectorAll(".hero-video, .video-band video, .phil-video, .why-video");
+    if(!videos.length) return;
+    if("IntersectionObserver" in window){
+      var videoObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var v = entry.target;
+          if(entry.isIntersecting){
+            var playPromise = v.play();
+            if(playPromise && playPromise.catch){ playPromise.catch(function(){}); }
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold:0.25 });
+      videos.forEach(function(v){ videoObserver.observe(v); });
+    } else {
+      videos.forEach(function(v){
+        var playPromise = v.play();
+        if(playPromise && playPromise.catch){ playPromise.catch(function(){}); }
+      });
+    }
+  })();
+  var NOTICE_CAT_LABEL = { closure:"휴강", event:"이벤트", news:"학원소식" };
+  var NOTICES = [
+    // {date:"2026.09.21", cat:"closure"|"event"|"news", title:"...", body:"...", link:"https://pf.kakao.com/_zLyRG/posts/..."(선택)}
+    // 새 공지사항은 이 배열 맨 앞에 추가하세요 (최신순). link는 해당 소식의 카카오 채널 게시물 주소이며, 없으면 버튼이 표시되지 않습니다.
+    {
+      date:"2026.09.21",
+      cat:"news",
+      title:"연말발표회 참가 인원 모집",
+      body:"연말발표회 참가 인원을 모집합니다. 자세한 내용은 카카오톡 채널에서 확인해주세요.",
+      link:"http://pf.kakao.com/_zLyRG/chat"
+    },
+    {
+      date:"2026.09.21",
+      cat:"news",
+      title:"숭실대 창의영어뮤지컬콩쿨 참가 인원 모집(6-7세/초등)",
+      body:"6-7세 및 초등 대상 숭실대 창의영어뮤지컬콩쿨 참가 인원을 모집합니다. 자세한 내용은 카카오톡 채널에서 확인해주세요.",
+      link:"http://pf.kakao.com/_zLyRG/chat"
+    },
+    {
+      date:"2026.09.20",
+      cat:"closure",
+      title:"9~10월 휴원 안내",
+      body:"추석 연휴 9월 24일~27일 휴원(28일 정상수업), 9월 29일~10월 1일 휴원, 개천절 연휴 10월 3일~5일 휴원, 한글날 10월 9일 휴원입니다.",
+      link:"http://pf.kakao.com/_zLyRG/114646313"
+    },
+    {
+      date:"2026.09.16",
+      cat:"news",
+      title:"2026 하반기 공연반 신규모집",
+      body:"뮤지컬 <위키드>(초등·중등 대상, 9월 20일(일) 시작, 오후 2~6시, 1년 과정, 월 25만원·제작비 별도, 2027년 8월 공연 예정) 등 하반기 신규 프로그램 참가자를 모집합니다. 자세한 내용은 카카오톡 채널에서 확인해주세요.",
+      link:"http://pf.kakao.com/_zLyRG/114607866"
+    },
+    {
+      date:"2026.09.02",
+      cat:"news",
+      title:"(신규모집) 목요일 4시 유아뮤지컬반 OPEN",
+      body:"6~7세 유아 대상 신규반을 모집합니다. 수강시간 4시~5시(60분), 수강료 10만원(주1회/월). 목요일 4시·5시, 토요일 1시 20분, 일요일 12시·1시 등 다양한 시간대로 운영됩니다.",
+      link:"http://pf.kakao.com/_zLyRG/114459597"
+    },
+    {
+      date:"2026.08.18",
+      cat:"event",
+      title:"GROW UP 4TH 뮤지컬 <마드리갈>",
+      body:"뮤지컬 <마드리갈> 공연을 8월 29일(토) 오후 6시에 선보입니다(공연시간 약 2시간). 출연: 김서아·박루하·박루호·진도연 등 15명.",
+      link:"http://pf.kakao.com/_zLyRG/114295317"
+    },
+    {
+      date:"2026.08.18",
+      cat:"event",
+      title:"GROW UP 5TH 연극 <달빛도서관>",
+      body:"연극 <달빛도서관>을 9월 5일(토)·6일(일) 오후 5시에 선보입니다. 5일 출연: 신지민·이주희·박시은 등 7명, 6일 출연: 황다영·이재용·최이봄 등 7명.",
+      link:"http://pf.kakao.com/_zLyRG/114299056"
+    },
+    {
+      date:"2026.08.18",
+      cat:"event",
+      title:"GROW UP 6TH 연극 <부러진 의자>",
+      body:"연극 <부러진 의자>를 9월 13일(일) 오후 5시, 경기 하남시 신장로 58번지에서 선보입니다. 출연: 하은·고은별·김세아·유수아·유지아·장신우·공지윤·장은효.",
+      link:"http://pf.kakao.com/_zLyRG/114299282"
+    },
+    {
+      date:"2026.08.05",
+      cat:"news",
+      title:"7기 뮤지컬 <위키드> 인원 모집",
+      body:"뮤지컬 <위키드> 참여 학생을 모집합니다. 대상: 초등학생~중학생, 공연 시기 내년 8~9월 예정, 수업 매주 일요일 오후 2시~6시(공휴일 제외), 수업료 월 25만원(기존 참여자 할인 적용).",
+      link:"http://pf.kakao.com/_zLyRG/114185092"
+    },
+    {
+      date:"2026.08.02",
+      cat:"event",
+      title:"2027 플레이업 정기공연 설명회",
+      body:"2027년 정기공연 설명회를 8월 8일(토)에 개최합니다. 신청링크를 통해 설명회 및 공연반 신청이 가능하며, 참가 인원에 따라 전화상담으로 진행될 수 있습니다.",
+      link:"http://pf.kakao.com/_zLyRG/114149060"
+    },
+    {
+      date:"2026.07.23",
+      cat:"news",
+      title:"플레이업 8월 소식",
+      body:"방학특강 프로그램(7월 28일~8월 14일, 매주 화·금, 1주차 헤어스프레이·2주차 마틸다·3주차 위키드, 최소 2작품 등록 가능, 정규반 학생 30% 할인)과 2027 정기공연 설명회(8월 8일 토 오후 7시, 플레이업뮤지컬연기학원·미사호반써밋상가 3층 115호) 소식입니다.",
+      link:"http://pf.kakao.com/_zLyRG/114049370"
+    },
+    {
+      date:"2026.06.28",
+      cat:"closure",
+      title:"휴원일 공지",
+      body:"6월 29일~30일은 5주차 휴원일입니다. 수업 영상·사진은 7월 1일(수)에 제공될 예정입니다.",
+      link:"http://pf.kakao.com/_zLyRG/113788847"
+    },
+    {
+      date:"2026.06.25",
+      cat:"news",
+      title:"(7/27~8/14) 플레이업 방학특강 일정 안내",
+      body:"여름방학 뮤지컬 특강을 7월 27일~8월 14일 진행합니다. 1주 마스터클래스(마틸다·헤어스프레이·위키드 중 한 곡을 선택해 한 장면 완성)와 3주 집중과정(\"When I Grow Up\" 중심 노래 수업부터 녹음까지) 중 선택할 수 있습니다.",
+      link:"http://pf.kakao.com/_zLyRG/113761974"
+    },
+    {
+      date:"2026.06.22",
+      cat:"news",
+      title:"플레이업 7월 소식",
+      body:"아역오디션반 모집(뮤지컬 <미세스다웃파이어> 아역배우, 평일반 화·금 4:30~6:30, 주말반 토 10:00~2:00, 지정대사·지정연기·지정안무 오디션)과 휴원 일정(7월 17일 제헌절 휴원, 7월 29~30일 휴원) 소식입니다.",
+      link:"http://pf.kakao.com/_zLyRG/113732427"
+    },
+    {
+      date:"2026.06.22",
+      cat:"news",
+      title:"뮤지컬 <미세스 다웃파이어> 오디션반 개강",
+      body:"뮤지컬 <미세스 다웃파이어> 오디션반을 개설합니다. 1차 서류·영상오디션 6월 21일(일)~7월 12일(일) 18:00, 2차 대면오디션 7월 27일(월). 모집 배역: 리디아(첫째딸, 06~11년생·중3~만20세 이하 권장, 키 160cm 전후) 등.",
+      link:"http://pf.kakao.com/_zLyRG/113728844"
+    },
+    {
+      date:"2026.06.01",
+      cat:"news",
+      title:"성인공연반 배우 모집",
+      body:"2027년 1월 공연 <8인의 여인들>에 출연할 성인 배우를 모집합니다. 연습은 7월 3일부터 매주 금요일 오후 7:30~10:30, 희곡 리딩은 6월 5일 오후 7:30 예정입니다.",
+      link:"http://pf.kakao.com/_zLyRG/113524215"
+    },
+    {
+      date:"2026.05.22",
+      cat:"news",
+      title:"6월 소식 안내",
+      body:"휴원일 안내(6월 6일 현충일 휴원, 6월 29일·30일 5주차 휴원)와 하반기 공연반 인원모집(연극 <8인의 여인들> 성인반, 7월 3일 금요일 개강, 매주 금요일 진행) 소식입니다.",
+      link:"http://pf.kakao.com/_zLyRG/113437150"
+    },
+    {
+      date:"2026.05.08",
+      cat:"news",
+      title:"시간표(2026년 5월) 변경 안내",
+      body:"목요일 초등뮤지컬 수업 시간이 오후 3시에서 2시로 변경되었습니다. 목요일 오후 4시 유아뮤지컬반도 새로 개설되었습니다.",
+      link:"http://pf.kakao.com/_zLyRG/113294567"
+    }
+  ];
+  (function renderNotices(){
+    var listEl = document.getElementById("noticeList");
+    if(!listEl) return;
+    if(!NOTICES.length){
+      var empty = document.createElement("div");
+      empty.className = "notice-empty";
+      empty.textContent = "등록된 공지사항이 없습니다.";
+      listEl.appendChild(empty);
+      return;
+    }
+    NOTICES.forEach(function(n){
+      var d = document.createElement("details");
+      d.className = "notice-item";
+      d.setAttribute("data-notice-cat", n.cat);
+      var s = document.createElement("summary");
+      var catSpan = document.createElement("span");
+      catSpan.className = "notice-cat";
+      catSpan.textContent = NOTICE_CAT_LABEL[n.cat] || n.cat;
+      var dateSpan = document.createElement("span");
+      dateSpan.className = "notice-date";
+      dateSpan.textContent = n.date;
+      var titleSpan = document.createElement("span");
+      titleSpan.className = "n-title";
+      titleSpan.textContent = n.title;
+      s.appendChild(catSpan);
+      s.appendChild(dateSpan);
+      s.appendChild(titleSpan);
+      d.appendChild(s);
+      var p = document.createElement("p");
+      p.textContent = n.body;
+      d.appendChild(p);
+      if(n.link){
+        var link = document.createElement("a");
+        link.className = "notice-kakao-link";
+        link.href = n.link;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 4C6.48 4 2 7.58 2 12c0 2.76 1.83 5.2 4.6 6.62-.2.75-.73 2.71-.84 3.13-.13.52.19.51.4.37.17-.11 2.7-1.83 3.8-2.58.66.1 1.34.15 2.04.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>';
+        var linkText = document.createElement("span");
+        linkText.textContent = "카카오 채널에서 보기";
+        link.appendChild(linkText);
+        d.appendChild(link);
+      }
+      listEl.appendChild(d);
+    });
+  })();
+
+  var NOTICE_PAGE_SIZE = 5;
+  var noticeMoreBtn = document.getElementById("noticeMoreBtn");
+  var noticeCurrentCat = "all";
+  var noticeVisibleCount = NOTICE_PAGE_SIZE;
+
+  function renderNoticeVisibility(){
+    var items = Array.prototype.slice.call(document.querySelectorAll(".notice-item"));
+    var matching = items.filter(function(item){
+      return noticeCurrentCat === "all" || item.getAttribute("data-notice-cat") === noticeCurrentCat;
+    });
+    items.forEach(function(item){ item.hidden = true; });
+    matching.forEach(function(item, i){ item.hidden = i >= noticeVisibleCount; });
+    if(noticeMoreBtn){
+      noticeMoreBtn.hidden = matching.length <= noticeVisibleCount;
+    }
+  }
+
+  document.querySelectorAll(".notice-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".notice-tab").forEach(function(t){ t.classList.remove("active"); });
+      tab.classList.add("active");
+      noticeCurrentCat = tab.getAttribute("data-notice-cat");
+      noticeVisibleCount = NOTICE_PAGE_SIZE;
+      renderNoticeVisibility();
+    });
+  });
+
+  if(noticeMoreBtn){
+    noticeMoreBtn.addEventListener("click", function(){
+      noticeVisibleCount += NOTICE_PAGE_SIZE;
+      renderNoticeVisibility();
+    });
+  }
+
+  renderNoticeVisibility();
+
+  document.querySelectorAll(".faq-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".faq-tab").forEach(function(t){ t.classList.remove("active"); });
+      tab.classList.add("active");
+      var cat = tab.getAttribute("data-faq-cat");
+      document.querySelectorAll(".faq-item").forEach(function(item){
+        item.hidden = item.getAttribute("data-faq-cat") !== cat;
+      });
+    });
+  });
+})();
+</script>
+
+</body></html>
